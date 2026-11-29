@@ -1,6 +1,190 @@
 {
     "songs": [
         {
+            "title": "01SK Gibraltar",
+            "artist": "Skeleton Crew",
+            "tempo": 103,
+            "structure": [
+                {
+                    "label": "PU",
+                    "section": "Pickup",
+                    "length": 1,
+                    "unit": "bars",
+                    "color": "black"
+                },
+                {
+                    "section": "Intro",
+                    "length": 8,
+                    "unit": "bars",
+                    "color": "gray"
+                },
+                {
+                    "section": "Verse",
+                    "length": 8,
+                    "unit": "bars",
+                    "color": "blue",
+                    "repeat": 2
+                },
+                {
+                    "section": "Chorus",
+                    "length": 8,
+                    "unit": "bars",
+                    "color": "green",
+                    "repeat": 2
+                },
+                {
+                    "section": "Bridge",
+                    "length": 4,
+                    "unit": "bars",
+                    "color": "magenta",
+                    "repeat": 2
+                },
+                {
+                    "section": "Turnaround",
+                    "length": 6,
+                    "unit": "bars",
+                    "color": "orange"
+                },
+                {
+                    "section": "Verse"
+                },
+                {
+                    "section": "Chorus"
+                },
+                {
+                    "section": "Bridge"
+                },
+                {
+                    "section": "Turnaround"
+                }
+            ]
+        },
+        {
+            "title": "02SK Bowl of Foe",
+            "artist": "Skeleton Crew",
+            "tempo": 85,
+            "structure": [
+                {
+                    "section": "Intro",
+                    "length": 2,
+                    "unit": "bars",
+                    "color": "gray"
+                },
+                {
+                    "section": "Interlude",
+                    "length": 8,
+                    "unit": "bars",
+                    "color": "purple"
+                },
+                {
+                    "section": "Verse",
+                    "length": 8,
+                    "unit": "bars",
+                    "color": "blue"
+                },
+                {
+                    "section": "Turnaround",
+                    "length": 4,
+                    "unit": "bars",
+                    "color": "orange"
+                },
+                {
+                    "section": "Interlude"
+                },
+                {
+                    "section": "Verse"
+                },
+                {
+                    "section": "Turnaround"
+                },
+                {
+                    "section": "Bridge",
+                    "length": 8,
+                    "unit": "bars",
+                    "color": "magenta"
+                },
+                {
+                    "label": "Solo",
+                    "section": "Solo",
+                    "length": 4,
+                    "unit": "bars",
+                    "color": "deepPink",
+                    "repeat": 4
+                },
+                {
+                    "label": "Solo",
+                    "section": "Solo Break",
+                    "length": 4,
+                    "unit": "bars",
+                    "color": "pink",
+                    "repeat": 2
+                },
+                {
+                    "section": "Solo",
+                    "length": 4,
+                    "repeat": 2
+                },
+                {
+                    "section": "Outro",
+                    "length": 4,
+                    "unit": "bars",
+                    "color": "yellow"
+                }
+            ]
+        },
+        {
+            "title": "03SK Square Lights",
+            "artist": "Skeleton Crew",
+            "tempo": 100,
+            "structure": [
+                {
+                    "section": "Intro",
+                    "length": 4,
+                    "unit": "bars",
+                    "color": "gray"
+                }
+            ]
+        },
+        {
+            "title": "07SK God Complex",
+            "artist": "Skeleton Crew",
+            "tempo": 100,
+            "structure": [
+                {
+                    "section": "Intro",
+                    "length": 4,
+                    "unit": "bars",
+                    "color": "gray"
+                }
+            ]
+        },
+        {
+            "title": "08SK Snake Basket",
+            "artist": "Skeleton Crew",
+            "tempo": 100,
+            "structure": [
+                {
+                    "section": "Intro",
+                    "length": 4,
+                    "unit": "bars",
+                    "color": "gray"
+                }
+            ]
+        },
+        {
+            "title": "10SK Poema",
+            "artist": "Skeleton Crew",
+            "tempo": 100,
+            "structure": [
+                {
+                    "section": "Intro",
+                    "length": 4,
+                    "unit": "bars",
+                    "color": "gray"
+                }
+            ]
+        },
+        {
             "title": "11SK Sinking Sheep",
             "artist": "Skeleton Crew",
             "tempo": 110,

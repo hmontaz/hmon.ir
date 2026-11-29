@@ -45,6 +45,18 @@
         "purple": {
             "fillColor": "#9b59b6",
             "strokeColor": "#b573d1"
+        },
+        "black": {
+            "fillColor": "#000000",
+            "strokeColor": "#999"
+        },
+        "deepPink": {
+            "fillColor": "#bd3a6d",
+            "strokeColor": "#db3776"
+        },
+        "pink": {
+            "fillColor": "#bd3a9d",
+            "strokeColor": "#db37b2"
         }
     }
 }
