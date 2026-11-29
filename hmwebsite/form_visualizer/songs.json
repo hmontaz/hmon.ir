@@ -1,0 +1,179 @@
+{
+    "songs": [
+        {
+            "title": "11SK Sinking Sheep",
+            "artist": "Skeleton Crew",
+            "tempo": 110,
+            "structure": [
+                {
+                    "section": "Intro",
+                    "length": 2,
+                    "unit": "bars",
+                    "color": "gray"
+                },
+                {
+                    "section": "Chorus",
+                    "length": 8,
+                    "unit": "bars",
+                    "color": "green"
+                },
+                {
+                    "label": "Verse 1",
+                    "section": "Verse",
+                    "length": 8,
+                    "unit": "bars",
+                    "color": "blue"
+                },
+                {
+                    "label": "Verse 1",
+                    "section": "Verse"
+                },
+                {
+                    "section": "Chorus"
+                },
+                {
+                    "label": "Verse 2",
+                    "section": "Verse"
+                },
+                {
+                    "label": "Verse 2",
+                    "section": "Verse"
+                },
+                {
+                    "label": "Riff",
+                    "section": "Riff",
+                    "length": 6,
+                    "unit": "bars",
+                    "color": "orange"
+                },
+                {
+                    "section": "Riff"
+                },
+                {
+                    "section": "Riff"
+                },
+                {
+                    "section": "Riff"
+                },
+                {
+                    "section": "Riff"
+                },
+                {
+                    "section": "Riff"
+                },
+                {
+                    "section": "Pause",
+                    "length": 4,
+                    "unit": "bars",
+                    "color": "gray"
+                },
+                {
+                    "section": "Outro",
+                    "length": 12,
+                    "unit": "bars",
+                    "color": "magenta",
+                    "repeat": 4,
+                    "dontRepeat": true
+                }
+            ]
+        },
+        {
+            "title": "12SK Stars & Sun",
+            "artist": "Skeleton Crew",
+            "tempo": 120,
+            "structure": [
+                {
+                    "section": "Intro",
+                    "length": 8,
+                    "unit": "bars",
+                    "color": "gray"
+                },
+                {
+                    "section": "Verse",
+                    "length": 8,
+                    "unit": "bars",
+                    "color": "blue"
+                },
+                {
+                    "section": "Verse"
+                },
+                {
+                    "section": "Sunrise",
+                    "length": 8,
+                    "unit": "bars",
+                    "color": "yellow"
+                },
+                {
+                    "section": "Sunrise",
+                    "length": 8
+                },
+                {
+                    "section": "Reset",
+                    "length": 2,
+                    "unit": "bars",
+                    "color": "gray"
+                },
+                {
+                    "section": "Bridge",
+                    "length": 8,
+                    "unit": "bars",
+                    "color": "red",
+                    "repeat": 4
+                },
+                {
+                    "section": "Breakdown",
+                    "length": 4,
+                    "unit": "bars",
+                    "color": "purple",
+                    "repeat": 2
+                },
+                {
+                    "section": "Sunset",
+                    "length": 8,
+                    "unit": "bars",
+                    "color": "orange",
+                    "repeat": 4,
+                    "dontRepeat": true
+                }
+            ]
+        },
+        {
+            "title": "13SK Aerial Funk",
+            "artist": "Skeleton Crew",
+            "tempo": 130,
+            "structure": [
+                {
+                    "section": "Intro",
+                    "length": 3,
+                    "unit": "bars",
+                    "color": "gray",
+                    "repeat": 4
+                },
+                {
+                    "section": "Verse",
+                    "length": 12,
+                    "unit": "bars",
+                    "color": "blue",
+                    "repeat": 4,
+                    "dontRepeat": true
+                },
+                {
+                    "section": "Bridge",
+                    "length": 4,
+                    "unit": "bars",
+                    "color": "magenta",
+                    "repeat": 4
+                },
+                {
+                    "section": "Verse"
+                },
+                {
+                    "section": "Outro",
+                    "length": 4,
+                    "unit": "bars",
+                    "color": "gray"
+                }
+            ]
+        }
+    ]
+}

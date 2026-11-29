@@ -1,11 +1,11 @@
 ﻿type YTPlayer = {
-	playVideo()
-	stopVideo()
-	pauseVideo()
-	loadVideoById(videoId: string, startTime: number)
-	getPlayerState()
-	getCurrentTime()
-	setVolume(volume: number)
+	playVideo(): any
+	stopVideo(): any
+	pauseVideo(): any
+	loadVideoById(videoId: string, startTime: number): any
+	getPlayerState(): any
+	getCurrentTime(): any
+	setVolume(volume: number): any
 }
 const BlankVideo = {
 	tonic: '',
@@ -70,7 +70,7 @@ class ModePracticeUI {
 			title: $('#div_title'),
 			tonics: $('#list_tonics'),
 			modes: $('#list_modes'),
-			controlToggleShuffle: $('#control-toggle-shuffle').prop('title', 'Shuffle Modes'),
+			controlToggleShuffle: $('#control-toggle-shuffle').prop('title', 'Shuffle Modes').hide(),
 			controlTogglePlayer: $('#control-toggle-player').prop('title', 'Toggle Player'),
 			controlPlay: $('#control-play').prop('title', 'Play').hide(),
 			controlPause: $('#control-pause').prop('title', 'Pause').hide(),
@@ -89,6 +89,7 @@ class ModePracticeUI {
 			_this.setVolume()
 		})
 		this.fillTonics()
+		//this.loadVideo(BlankVideo)
 	}
 	changeVideo() {
 		this.loadVideo(this.data[0])
@@ -98,11 +99,13 @@ class ModePracticeUI {
 		this.currentMode = video
 		//player.cueVideoById('NXCaBnzSTyo', 0)
 		this.player.loadVideoById(video.videoId, video.startTime)
-		this.player.setVolume(video.volume || 80);
+		//this.player.setVolume(video.volume || 80);
 		this.ui.title.html(`${video.tonic} ${video.mode}`)
 		this.setVolume()
 	}
 	setVolume(volume?: number) {
+		//console.log(this.currentMode)
+		//10^(dB/10)
 		volume = volume || Number.parseInt(this.ui.controlVolume.val() as string)
 		var actualVolume = this.currentMode.volume * volume / this.maxVolume
 		console.log(`volume: ${volume} actualVolume: ${actualVolume}`)
@@ -141,6 +144,7 @@ class ModePracticeUI {
 					_this.touchedIds.push(id)
 					let o = _this.data.filter(a => a.index == id)[0]
 					_this.loadVideo(o)
+					//console.log()
 				})
 				.html('▶ ' + /*item.tonic + ' ' +*/ item.mode)
 			target.append(element)
@@ -166,8 +170,13 @@ class ModePracticeUI {
 	updateUIState() {
 		let state = this.player.getPlayerState()
 		let _this = this
+		//console.log(state)
+		//this.ui.actionPlay.toggleClass('active-red', state == 1)
+		//this.ui.actionPause.toggleClass('active-red', state == 2)
+		//this.ui.actionStop.toggleClass('active-red', state == 5)
 
 		this.ui.controlToggleShuffle.toggleClass('active-green', this.shuffleEnabled)
+		//this.ui.controlToggleShuffle.toggle(this.showShuffleButton())
 		this.ui.player.toggle(this.showPlayer)
 		this.ui.controlTogglePlayer.toggleClass('active-green', this.showPlayer)
 
@@ -187,6 +196,12 @@ class ModePracticeUI {
 			element.toggleClass('touched', _this.touchedIds.indexOf(videoIndex) != -1)
 		})
 	}
+
+	/*showShuffleButton() {
+		//console.log(this.currentMode)
+		if (this.currentTonic.isBlank) return false;
+		return true;
+	}*/
 	toggleShuffle() {
 		this.shuffleEnabled = !this.shuffleEnabled;
 		this.data = this.options.data;

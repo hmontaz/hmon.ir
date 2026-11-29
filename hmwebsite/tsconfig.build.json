@@ -1,0 +1,15 @@
+{
+	"extends": "./tsconfig.json",
+	"compileOnSave": true,
+	"compilerOptions": {
+		"noEmit": false,
+		"noEmitOnError": false,
+		"outDir": ".",
+		"types": ["jest", "jquery"]
+	},
+	"include": [
+		"src/**/*.ts",
+		"./modecraft/resources/scripts/**/*.ts"
+	],
+	"exclude": [ "**/*.test.ts", "**/__tests__/*", "node_modules" ]
+}

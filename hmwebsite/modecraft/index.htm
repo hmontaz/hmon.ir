@@ -56,7 +56,16 @@
 	<div class='page-info'>by <a href="https://www.hmon.ir">Hossein Montazeri</a></div>
 	<div style="zoom: 1.5;">
 		<ul id="list_tonics"></ul>
-		<ul id="list_modes"></ul>
+		<table class="noborder">
+			<tr>
+				<td>
+					<ul id="list_modes"></ul>
+				</td>
+				<td>
+					<i onclick="ui.toggleShuffle()" class="button hmg-dice" id="control-toggle-shuffle" style="display:none;"></i>
+				</td>
+			</tr>
+		</table>
 		<div style="height: 20px;"></div>
 		<!-- 1. The <iframe> (and video player) will replace this <div> tag. -->
 		<div id="player"></div>
@@ -65,12 +74,16 @@
 		<table class="noborder">
 			<tr>
 				<td>
-					<i onclick="ui.toggleShuffle()" class="button hmg-dice" id="control-toggle-shuffle"></i>
 					<i onclick="ui.togglePlayer()" class="button hmg-display" id="control-toggle-player"></i>
 					<i onclick="ui.playVideo()" class="button hmg-action-start-alt" id="control-play"></i>
 					<i onclick="ui.pauseVideo()" class="button hmg-action-pause-alt" id="control-pause"></i>
 					<i onclick="ui.stopVideo()" class="button hmg-action-stop-alt" id="control-stop"></i>
-		<!--<i onclick="ui.toggleMute()" class="button hmg-speaker-disabled"></i>-->
+
+					<span class="button">
+						<i class="hmg-dice"></i>
+						<i class="hmg-action-rewind"></i>
+					</span>
+					<!--<i onclick="ui.toggleMute()" class="button hmg-speaker-disabled"></i>-->
 				</td>
 				<td>
 					<input min="0" max="100" type="range" id="control-volume" style="max-width:100px;margin:0;">

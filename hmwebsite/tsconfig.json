@@ -9,12 +9,12 @@
 		"strict": true,
 		"esModuleInterop": true,
 		"allowJs": true,
-		"noEmitOnError": true,
+    "noEmitOnError": false,
 		"removeComments": false,
 		"lib": [ "dom", "es2020", "dom.iterable" ],
-		"types": [ "jest" ]
+    "types": [ "jest", "jquery" ]
 	},
-	"include": [ "src", "tests" ],
+  "include": [ "src/**/*.ts", "tests/**/*.ts", "modecraft/resources/scripts/**/*.ts" ],
 	"exclude": [ "node_modules", "wwwroot" ],
 	"compileOnSave": true
 }

@@ -1,0 +1,50 @@
+{
+    "background": {
+        "fillColor": "#1d2027"
+    },
+    "textColor": "#f4f6f8",
+    "layout": {
+        "barWidth": 12,
+        "barHeight": 4,
+        "barGap": 2,
+        "sectionHeight": 40,
+        "sectionGap": 2,
+        "sectionBorderRadius": 6,
+        "songGap": 28
+    },
+    "colors": {
+        "gray": {
+            "fillColor": "#75828e",
+            "strokeColor": "#8999a8"
+        },
+        "green": {
+            "fillColor": "#73b632",
+            "strokeColor": "#87da35"
+        },
+        "blue": {
+            "fillColor": "#3989b8",
+            "strokeColor": "#3ea1dc"
+        },
+        "orange": {
+            "fillColor": "#b59536",
+            "strokeColor": "#d9b03a"
+        },
+        "magenta": {
+            "fillColor": "#814ab9",
+            "strokeColor": "#9853dd"
+        },
+        "yellow": {
+            "textColor": "hsl(50, 100%, 20%)",
+            "fillColor": "#f4d03f",
+            "strokeColor": "#f7dc6f"
+        },
+        "red": {
+            "fillColor": "#e74c3c",
+            "strokeColor": "#ff6f61"
+        },
+        "purple": {
+            "fillColor": "#9b59b6",
+            "strokeColor": "#b573d1"
+        }
+    }
+}

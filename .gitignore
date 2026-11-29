@@ -11,3 +11,6 @@
 /hmwebsite/bin
 /hmwebsite/obj
 /hmwebsite/node_modules
+/hmwebsite.nodejs/.vs
+/hmwebsite.nodejs/hmwebsite.nodejs/node_modules
+/hmwebsite.nodejs/hmwebsite.nodejs/obj/Debug
