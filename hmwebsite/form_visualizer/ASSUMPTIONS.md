@@ -4,6 +4,7 @@
 - `songs.json` contains a top-level `songs` array.
 - Each song has `title`, optional `artist`, and a `structure` array.
 - Each structure item has `section`, `length`, `unit`, and `color`.
+- `SongDto` holds song data; `SectionDto` holds each normalized section after template inheritance and repeat handling.
 - `length` is assumed to be an integer number of bars when `unit` is `bars`.
 - Unknown units are treated as bars for a predictable, fail-safe visualization.
 - Invalid or non-positive lengths are omitted.
@@ -31,6 +32,7 @@ The theme also controls `background.fillColor`, `textColor`, and named section c
 
 ## Runtime assumptions
 - The app is a browser-based HTML/JavaScript application with no build step.
+- Import `App` from `scripts/App.js` in a module script, then create an instance with a target element ID and JSON URLs, for example `new App({ target: "app", songsUrl: "./songs.json", themeUrl: "./theme.json" })`. The other modules are loaded through their imports.
 - JSON files are loaded using `fetch`; the app should be served through a local web server rather than opened with `file://`, which may block fetch requests in some browsers.
 - On Windows, run `run.bat` to start the local server and open the app. It requires Python 3 and an available port 8000; keep its window open while using the app.
 - The app is read-only and does not support editing data or theme values.

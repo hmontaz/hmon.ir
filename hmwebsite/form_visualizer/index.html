@@ -78,7 +78,15 @@
 <body>
     <main id="app"></main>
 
-    <script src="script.js"></script>
+    <script type="module">
+        import { App } from "./scripts/App.js";
+
+        const app = new App({
+            target: "app",
+            songsUrl: "./songs.json",
+            themeUrl: "./theme.json"
+        });
+    </script>
 </body>
 
 </html>
