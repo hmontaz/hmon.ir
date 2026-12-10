@@ -1,42 +1,64 @@
-﻿:root {
-  --volume-slider: #2ecc71;
-  --volume-handle: #fff;
+:root {
+  --volume-slider: #a4d38b;
+  --volume-handle: #eef4ed;
 }
-html {
-  background-color: #222;
-  color: #ccc;
+body {
+  margin: 0;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: radial-gradient(ellipse at 75% 0%, #1c3023 0%, transparent 42%), #101512;
+  color: #eef4ed;
 }
 select,
 input {
-  border-color: #4c5e70;
-  background-color: #24334155;
-  color: #cfdae5;
+  border-color: #4a6050;
+  background-color: #18211b;
+  color: #eef4ed;
 }
 select option {
-  background-color: #243341;
-  color: #cfdae5;
+  background-color: #18211b;
+  color: #eef4ed;
+}
+input[type="range"] {
+  accent-color: var(--volume-slider);
+}
+.selection-panel {
+  background: #18211b;
+  border-color: #304136;
+  box-shadow: 0 24px 70px #0003;
+}
+.selection-panel summary {
+  color: #83948a;
+}
+.option_button {
+  border-color: #4a6050;
 }
 .option_button.touched {
-  background-color: #242;
-  border-color: #242;
-  color: gray;
+  background-color: #202f24;
+  border-color: #304136;
+  color: #a6b6aa;
 }
 .option_button.selected {
-  background-color: #080;
-  border-color: #080;
-  color: white;
+  background-color: #2b4932;
+  border-color: #67975e;
+  color: #b7ee94;
+}
+.button {
+  border-color: #4a6050;
 }
 .button.active-red {
-  background-color: #e00;
-  border-color: #a00;
+  background-color: #4a282a;
+  border-color: #865054;
+  color: #ffb1b2;
 }
 .button.active-green {
-  background-color: #080;
-  border-color: #080;
+  background-color: #2b4932;
+  border-color: #67975e;
+  color: #b7ee94;
 }
 .button i {
   padding: 0px;
 }
 .page-info {
-  color: #cfdae5;
+  color: #a6b6aa;
 }

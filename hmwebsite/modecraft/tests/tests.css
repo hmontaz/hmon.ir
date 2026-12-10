@@ -1,0 +1,147 @@
+:root {
+	color-scheme: dark;
+	font-family: "Segoe UI", system-ui, sans-serif;
+	background: #101512;
+	color: #eef4ed;
+}
+* { box-sizing: border-box; }
+body {
+	margin: 0;
+	min-height: 100vh;
+	background: radial-gradient(ellipse at 75% 0%, #1c3023 0%, transparent 42%), #101512;
+}
+.shell { max-width: 1060px; margin: auto; padding: 0 24px; }
+.topbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 16px 0;
+	border-bottom: 1px solid #2b3930;
+}
+.brand {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	color: #edf5ed;
+	font-size: 13px;
+	font-weight: 800;
+	letter-spacing: .13em;
+	text-decoration: none;
+}
+.brand-icon {
+	display: grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 6px;
+	background: #b7ee94;
+	color: #18301e;
+	font-size: 20px;
+}
+.environment, .eyebrow, .stat-label, .list-header {
+	color: #83948a;
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: .13em;
+}
+.environment { display: flex; align-items: center; gap: 8px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: #b7ee94; }
+.intro { padding: 32px 0 20px; }
+.eyebrow { margin: 0 0 6px; color: #a4d38b; }
+.intro-row { display: flex; justify-content: space-between; align-items: end; gap: 16px; }
+h1 { margin: 0; font-size: clamp(30px, 4vw, 42px); letter-spacing: -.05em; line-height: 1.05; }
+.accent { color: #b7ee94; }
+.subtitle { margin: 8px 0 0; color: #a6b6aa; font-size: 15px; line-height: 1.6; }
+button {
+	border: 0;
+	border-radius: 6px;
+	background: #b7ee94;
+	color: #15291a;
+	cursor: pointer;
+	font: inherit;
+	font-size: 13px;
+	font-weight: 700;
+	padding: 9px 14px;
+	white-space: nowrap;
+}
+button span { font-size: 18px; vertical-align: -1px; margin-right: 5px; }
+button:hover { background: #cbf8ad; }
+button:focus-visible, a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.dashboard {
+	background: #18211b;
+	border: 1px solid #304136;
+	border-radius: 8px;
+	overflow: hidden;
+	box-shadow: 0 24px 70px #0003;
+}
+.dashboard-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 16px 20px 14px;
+}
+h2 { font-size: 21px; margin: 0; letter-spacing: -.02em; }
+.status, .badge {
+	border-radius: 6px;
+	font-size: 11px;
+	font-weight: 700;
+	padding: 5px 8px;
+	white-space: nowrap;
+}
+.status { background: #303d33; color: #c9d6cb; }
+.status.is-passed, .badge.passed { background: #2b4932; color: #b7ee94; }
+.status.is-failed, .badge.failed { background: #4a282a; color: #ffb1b2; }
+.stats {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	margin: 0 20px 16px;
+	border: 1px solid #304136;
+	border-radius: 6px;
+}
+.stats > div { padding: 12px 14px; }
+.stats > div + div { border-left: 1px solid #304136; }
+.stat-label { display: block; margin-bottom: 4px; }
+.stats strong { font-size: 26px; font-weight: 600; }
+.pass-text { color: #b7ee94; }
+.list-header {
+	display: flex;
+	justify-content: space-between;
+	padding: 9px 20px;
+	background: #141d17;
+	border-block: 1px solid #304136;
+}
+.results { list-style: none; margin: 0; padding: 0; }
+.results li {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 12px 20px;
+	font-size: 14px;
+}
+.results li + li { border-top: 1px solid #304136; }
+.failure-detail, .runner-error { color: #ffb1b2; line-height: 1.5; overflow-wrap: anywhere; }
+.failure-detail { margin: 6px 0 0; font-size: 12px; }
+.runner-error { margin: 12px 20px; font-size: 14px; }
+footer {
+	display: flex;
+	justify-content: space-between;
+	gap: 10px;
+	padding: 16px 0 24px;
+	color: #83948a;
+	font-size: 11px;
+}
+footer span:last-child { letter-spacing: .1em; }
+@media (max-width: 600px) {
+	.shell { padding: 0 16px; }
+	.environment { font-size: 9px; }
+	.intro { padding-top: 24px; }
+	.intro-row { align-items: start; flex-direction: column; }
+	.dashboard-header { padding: 14px 16px; }
+	.stats { margin: 0 16px 14px; }
+	.stats > div { padding: 10px 8px; }
+	.stat-label { font-size: 9px; }
+	.list-header, .results li { padding-left: 16px; padding-right: 16px; }
+	footer { flex-direction: column; }
+}

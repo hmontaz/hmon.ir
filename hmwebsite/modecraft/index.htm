@@ -13,13 +13,12 @@
 	</script>
 	<title>Mode Craft</title>
 	<meta charset="utf-8" />
-	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.js"></script>
 
-	<script src="resources/scripts/data.js?v=20250312"></script>
-	<script src="resources/scripts/ModePracticeUI.js?v=20250312"></script>
+	<script src="resources/scripts/data.js"></script>
+	<script src="resources/scripts/ModePracticeUI.js"></script>
 
-	<link href="resources/css/theme_default.css?v=20240127" rel="stylesheet" />
-	<link href="resources/css/theme_dark.css?v=20240127" rel="stylesheet" />
+	<link href="resources/css/theme_default.css" rel="stylesheet" />
+	<link href="resources/css/theme_dark.css" rel="stylesheet" />
 	<link href="../resources/hm-glyphs/style.css" rel="stylesheet" />
 
 	<link rel="shortcut icon" href="resources/images/favicon.ico" type="image/x-icon">
@@ -51,47 +50,45 @@
 	<meta property="article:publisher" content="https://instagram.com/hmdpurple/" />
 	<meta property="article:author" content="https://instagram.com/hmontaz/" />
 </head>
+
 <body style="padding: 5px;">
 	<div id="div_title" style="font-size:40px;">Select a Key and Mode</div>
 	<div class='page-info'>by <a href="https://www.hmon.ir">Hossein Montazeri</a></div>
 	<div style="zoom: 1.5;">
-		<ul id="list_tonics"></ul>
-		<table class="noborder">
-			<tr>
-				<td>
-					<ul id="list_modes"></ul>
-				</td>
-				<td>
-					<i onclick="ui.toggleShuffle()" class="button hmg-dice" id="control-toggle-shuffle" style="display:none;"></i>
-				</td>
-			</tr>
-		</table>
+		<details class="selection-panel" id="tonics-panel" open>
+			<summary>
+				<i class="hmg-eye" aria-hidden="true"></i><i class="hmg-eye-slash" aria-hidden="true"></i>
+				<h2>Keys</h2>
+			</summary>
+			<ul id="list_tonics"></ul>
+		</details>
+		<details class="selection-panel" id="modes-panel" open>
+			<summary>
+				<i class="hmg-eye" aria-hidden="true"></i><i class="hmg-eye-slash" aria-hidden="true"></i>
+				<h2>Modes</h2>
+			</summary>
+			<ul id="list_modes"></ul>
+		</details>
 		<div style="height: 20px;"></div>
 		<!-- 1. The <iframe> (and video player) will replace this <div> tag. -->
 		<div id="player"></div>
 		<div></div>
 
-		<table class="noborder">
-			<tr>
-				<td>
-					<i onclick="ui.togglePlayer()" class="button hmg-display" id="control-toggle-player"></i>
-					<i onclick="ui.playVideo()" class="button hmg-action-start-alt" id="control-play"></i>
-					<i onclick="ui.pauseVideo()" class="button hmg-action-pause-alt" id="control-pause"></i>
-					<i onclick="ui.stopVideo()" class="button hmg-action-stop-alt" id="control-stop"></i>
+		<div class="player-controls">
+			<div class="player-buttons">
+				<i onclick="ui.togglePlayer()" class="button hmg-display" id="control-toggle-player"></i>
+				<i onclick="ui.playVideo()" class="button hmg-action-start-alt" id="control-play"></i>
+				<i onclick="ui.pauseVideo()" class="button hmg-action-pause-alt" id="control-pause"></i>
+				<i onclick="ui.stopVideo()" class="button hmg-action-stop-alt" id="control-stop"></i>
 
-					<span class="button">
-						<i class="hmg-dice"></i>
-						<i class="hmg-action-rewind"></i>
-					</span>
-					<!--<i onclick="ui.toggleMute()" class="button hmg-speaker-disabled"></i>-->
-				</td>
-				<td>
-					<input min="0" max="100" type="range" id="control-volume" style="max-width:100px;margin:0;">
-				</td>
-			</tr>
-		</table>
-
-
+				<span onclick="ui.selectRandomMode()" class="button">
+					<i class="hmg-dice"></i>
+					<i class="hmg-action-rewind"></i>
+				</span>
+				<!--<i onclick="ui.toggleMute()" class="button hmg-speaker-disabled"></i>-->
+			</div>
+			<input min="0" max="100" type="range" id="control-volume" style="max-width:100px;margin:0;">
+		</div>
 	</div>
 	<script>
 		//let index = 0;
@@ -147,4 +144,5 @@
 
 	</script>
 </body>
+
 </html>
