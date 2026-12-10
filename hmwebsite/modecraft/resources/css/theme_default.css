@@ -1,16 +1,68 @@
-﻿:root {
+:root {
   --volume-slider: #089345;
   --volume-handle: #666;
 }
 * {
   margin: 0;
   padding: 0;
-  font-family: tahoma, Verdana;
+  font-family: "Segoe UI", system-ui, sans-serif;
   /*color:#a4a4a4;*/
   /*font-size:16px;*/
 }
 a {
   color: inherit;
+}
+.selection-panel {
+  box-sizing: border-box;
+  max-width: 700px;
+  margin: 8px 0;
+  padding: 10px 12px;
+  background: #f3f5f2;
+  border: 1px solid #cbd6cc;
+  border-radius: 8px;
+}
+.selection-panel summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #596c5e;
+  cursor: pointer;
+  list-style: none;
+}
+.selection-panel summary::-webkit-details-marker {
+  display: none;
+}
+.selection-panel summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.selection-panel[open] > summary {
+  margin-bottom: 6px;
+}
+.selection-panel[open] .hmg-eye-slash,
+.selection-panel:not([open]) .hmg-eye {
+  display: none;
+}
+.selection-panel h2 {
+  color: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.player-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.player-buttons {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+#control-volume {
+  flex: 0 0 auto;
 }
 .button {
   cursor: pointer;
@@ -19,7 +71,9 @@ a {
   border: solid 1px;
   border-radius: 3px;
   border-color: grey;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
 }
 .button.active-red {
   background-color: red;
@@ -29,6 +83,11 @@ a {
 }
 iframe {
   border: none;
+}
+iframe#player {
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
 }
 select,
 input {

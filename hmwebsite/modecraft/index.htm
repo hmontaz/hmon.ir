@@ -1,25 +1,24 @@
 ﻿<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
 
 <head>
 	<!-- Global site tag (gtag.js) - Google Analytics -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-159979228-2"></script>
 	<script>
-		window.dataLayer = window.dataLayer || [];
-		function gtag() { dataLayer.push(arguments); }
-		gtag('js', new Date());
+				window.dataLayer = window.dataLayer || [];
+				function gtag() { dataLayer.push(arguments); }
+				gtag('js', new Date());
 
-		gtag('config', 'UA-159979228-2');
+				gtag('config', 'UA-159979228-2');
 	</script>
 	<title>Mode Craft</title>
 	<meta charset="utf-8" />
-	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.js"></script>
 
-	<script src="resources/scripts/data.js?v=20250312"></script>
-	<script src="resources/scripts/ModePracticeUI.js?v=20250312"></script>
+	<script src="resources/scripts/data.js"></script>
+	<script src="resources/scripts/ModePracticeUI.js"></script>
 
-	<link href="resources/css/theme_default.css?v=20240127" rel="stylesheet" />
-	<link href="resources/css/theme_dark.css?v=20240127" rel="stylesheet" />
+	<link href="resources/css/theme_default.css" rel="stylesheet" />
+	<link href="resources/css/theme_dark.css" rel="stylesheet" />
 	<link href="../resources/hm-glyphs/style.css" rel="stylesheet" />
 
 	<link rel="shortcut icon" href="resources/images/favicon.ico" type="image/x-icon">
@@ -35,116 +34,116 @@
 	<meta name="theme-color" content="black" /><!-- Chrome, Firefox OS and Opera-->
 	<meta name="msapplication-navbutton-color" content="black" /><!-- Windows Phone -->
 	<meta name="apple-mobile-web-app-status-bar-style" content="black" /><!-- iOS Safari -->
-	<meta name="description" content="practice modes with backing tracks in every key" />
+	<meta name="description" content="Practice musical modes and improvisation with YouTube backing tracks in every key. Choose a key and mode, or shuffle for practice." />
+	<meta name="author" content="Hossein Montazeri" />
 	<meta name="robots" content="index, follow" />
 	<meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
 	<meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-	<meta name="keywords" content="mode,practice,scales,train,guitar,neck,improvisation" />
+	<link rel="canonical" href="https://hmon.ir/modecraft/index.htm" />
 	<meta property="og:locale" content="en_US" />
-	<meta property="og:type" content="article" />
-	<meta property="og:image" content="http://hmon.ir/modecraft/resources/images/icon.png" />
-	<meta property="og:site_name" content="hmon.ir" />
-	<meta property="og:title" content="Mode Craft" />
-	<meta property="og:url" content="http://hmon.ir/modecraft/index.htm" />
-	<meta property="og:description" content="Play backing tracks in every key and mode" />
-	<meta name="twitter:card" content="summary_large_image" />
-	<meta property="article:publisher" content="https://instagram.com/hmdpurple/" />
-	<meta property="article:author" content="https://instagram.com/hmontaz/" />
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content="Mode Craft" />
+	<meta property="og:title" content="Mode Craft | Musical Mode Practice and Backing Tracks" />
+	<meta property="og:description" content="Practice musical modes and improvisation with YouTube backing tracks in every key. Choose a key and mode, or shuffle for practice." />
+	<meta property="og:url" content="https://hmon.ir/modecraft/index.htm" />
+	<meta property="og:image" content="https://hmon.ir/modecraft/resources/images/icon.png" />
+	<meta property="og:image:alt" content="Mode Craft app icon" />
+	<meta property="og:image:width" content="480" />
+	<meta property="og:image:height" content="480" />
+	<meta name="twitter:card" content="summary" />
+	<meta name="twitter:title" content="Mode Craft | Musical Mode Practice and Backing Tracks" />
+	<meta name="twitter:description" content="Practice musical modes and improvisation with YouTube backing tracks in every key. Choose a key and mode, or shuffle for practice." />
+	<meta name="twitter:image" content="https://hmon.ir/modecraft/resources/images/icon.png" />
+	<meta name="twitter:image:alt" content="Mode Craft app icon" />
 </head>
+
 <body style="padding: 5px;">
 	<div id="div_title" style="font-size:40px;">Select a Key and Mode</div>
 	<div class='page-info'>by <a href="https://www.hmon.ir">Hossein Montazeri</a></div>
 	<div style="zoom: 1.5;">
-		<ul id="list_tonics"></ul>
-		<table class="noborder">
-			<tr>
-				<td>
-					<ul id="list_modes"></ul>
-				</td>
-				<td>
-					<i onclick="ui.toggleShuffle()" class="button hmg-dice" id="control-toggle-shuffle" style="display:none;"></i>
-				</td>
-			</tr>
-		</table>
+		<details class="selection-panel" id="tonics-panel" open>
+			<summary>
+				<i class="hmg-eye" aria-hidden="true"></i><i class="hmg-eye-slash" aria-hidden="true"></i>
+				<h2>Keys</h2>
+			</summary>
+			<ul id="list_tonics"></ul>
+		</details>
+		<details class="selection-panel" id="modes-panel" open>
+			<summary>
+				<i class="hmg-eye" aria-hidden="true"></i><i class="hmg-eye-slash" aria-hidden="true"></i>
+				<h2>Modes</h2>
+			</summary>
+			<ul id="list_modes"></ul>
+		</details>
 		<div style="height: 20px;"></div>
+		<div></div>
+		<div class="player-controls">
+			<div class="player-buttons">
+				<i onclick="ui.togglePlayer()" class="button hmg-display" id="control-toggle-player"></i>
+				<i onclick="ui.selectRandomMode()" class="button hmg-dice"></i>
+				<i onclick="ui.playVideo()" class="button hmg-action-start-alt" id="control-play"></i>
+				<i onclick="ui.pauseVideo()" class="button hmg-action-pause-alt" id="control-pause"></i>
+				<i onclick="ui.stopVideo()" class="button hmg-action-stop-alt" id="control-stop"></i>
+				<!--<i onclick="ui.toggleMute()" class="button hmg-speaker-disabled"></i>-->
+			</div>
+			<input min="0" max="100" type="range" id="control-volume" style="max-width:100px;margin:0;">
+		</div>
 		<!-- 1. The <iframe> (and video player) will replace this <div> tag. -->
 		<div id="player"></div>
-		<div></div>
-
-		<table class="noborder">
-			<tr>
-				<td>
-					<i onclick="ui.togglePlayer()" class="button hmg-display" id="control-toggle-player"></i>
-					<i onclick="ui.playVideo()" class="button hmg-action-start-alt" id="control-play"></i>
-					<i onclick="ui.pauseVideo()" class="button hmg-action-pause-alt" id="control-pause"></i>
-					<i onclick="ui.stopVideo()" class="button hmg-action-stop-alt" id="control-stop"></i>
-
-					<span class="button">
-						<i class="hmg-dice"></i>
-						<i class="hmg-action-rewind"></i>
-					</span>
-					<!--<i onclick="ui.toggleMute()" class="button hmg-speaker-disabled"></i>-->
-				</td>
-				<td>
-					<input min="0" max="100" type="range" id="control-volume" style="max-width:100px;margin:0;">
-				</td>
-			</tr>
-		</table>
-
-
 	</div>
 	<script>
-		//let index = 0;
-		//let video = modes[0]
-		// 2. This code loads the IFrame Player API code asynchronously.
-		var tag = document.createElement('script');
+				//let index = 0;
+				//let video = modes[0]
+				// 2. This code loads the IFrame Player API code asynchronously.
+				var tag = document.createElement('script');
 
-		tag.src = "https://www.youtube.com/iframe_api";
-		var firstScriptTag = document.getElementsByTagName('script')[0];
-		firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+				tag.src = "https://www.youtube.com/iframe_api";
+				var firstScriptTag = document.getElementsByTagName('script')[0];
+				firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
 
-		// 3. This function creates an <iframe> (and YouTube player)
-		//    after the API code downloads.
-		let ui;
-		function onYouTubeIframeAPIReady() {
-			const player = new YT.Player('player', {
-				width: '400',
-				height: '200',
-				videoId: '8tPnX7OPo0Q',//blank video
-				playerVars: {
-					'playsinline': 1,
-				},
-				events: {
-					'onReady': onPlayerReady,
-					'onStateChange': onPlayerStateChange
+				// 3. This function creates an <iframe> (and YouTube player)
+				//    after the API code downloads.
+				let ui;
+				function onYouTubeIframeAPIReady() {
+					const player = new YT.Player('player', {
+						width: '400',
+						height: '200',
+						videoId: '8tPnX7OPo0Q',//blank video
+						playerVars: {
+							'playsinline': 1,
+						},
+						events: {
+							'onReady': onPlayerReady,
+							'onStateChange': onPlayerStateChange
+						}
+					});
+					ui = new ModePracticeUI({
+						data: modes,
+						player: player
+					})
+					//player.playVideo()
 				}
-			});
-			ui = new ModePracticeUI({
-				data: modes,
-				player: player
-			})
-			//player.playVideo()
-		}
 
-		// 4. The API will call this function when the video player is ready.
-		function onPlayerReady(event) {
-			ui.updateUIState()
-			//event.target.playVideo();
-			//player.playVideo()
-		}
+				// 4. The API will call this function when the video player is ready.
+				function onPlayerReady(event) {
+					ui.updateUIState()
+					//event.target.playVideo();
+					//player.playVideo()
+				}
 
-		// 5. The API calls this function when the player's state changes.
-		//    The function indicates that when playing a video (state=1),
-		//    the player should play for six seconds and then stop.
-		//var done = false;
-		function onPlayerStateChange(event) {
-			ui.updateUIState()
-			//if (event.data == YT.PlayerState.PLAYING && !done) {
-			//	setTimeout(stopVideo, 6000);
-			//	done = true;
-			//}
-		}
+				// 5. The API calls this function when the player's state changes.
+				//    The function indicates that when playing a video (state=1),
+				//    the player should play for six seconds and then stop.
+				//var done = false;
+				function onPlayerStateChange(event) {
+					ui.updateUIState()
+					//if (event.data == YT.PlayerState.PLAYING && !done) {
+					//	setTimeout(stopVideo, 6000);
+					//	done = true;
+					//}
+				}
 
 	</script>
 </body>
+
 </html>

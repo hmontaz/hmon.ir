@@ -1,4 +1,4 @@
-﻿type ModeData = {
+type ModeData = {
 	index: number,
 	tonic: string,
 	mode: string,
