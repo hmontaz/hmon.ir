@@ -41,11 +41,11 @@ echo Close the server and watcher windows to stop development.
 exit /b 0
 
 :build-css
-call "%~dp0..\node_modules\.bin\lessc.cmd" --rewrite-urls=all resources\css\theme_default.less resources\css\theme_default.css
+call "%~dp0..\node_modules\.bin\lessc.cmd" --rewrite-urls=all resources\css\less\theme_default.less resources\css\theme_default.css
 if errorlevel 1 exit /b %errorlevel%
-call "%~dp0..\node_modules\.bin\lessc.cmd" --rewrite-urls=all resources\css\theme_dark.less resources\css\theme_dark.css
+call "%~dp0..\node_modules\.bin\lessc.cmd" --rewrite-urls=all resources\css\less\theme_dark.less resources\css\theme_dark.css
 exit /b %errorlevel%
 
 :watch-css
-call "%~dp0..\node_modules\.bin\chokidar.cmd" "resources\css" -i "/\.css$/" -c "dev.bat build-css"
+call "%~dp0..\node_modules\.bin\chokidar.cmd" "resources\css\less" -c "dev.bat build-css"
 exit /b %errorlevel%
