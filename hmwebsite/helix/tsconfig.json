@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "es6",
+    "module": "none",
+    "rootDir": "src",
+    "outDir": "resources/scripts",
+    "sourceMap": true,
+    "types": [],
+    "noEmitOnError": true
+  },
+  "include": ["src/**/*.ts"]
+}
