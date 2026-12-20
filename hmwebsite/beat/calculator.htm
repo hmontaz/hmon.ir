@@ -1,4 +1,5 @@
-﻿<html>
+﻿<!DOCTYPE html>
+<html lang="en" class="site-theme">
 
 <head>
 	<!-- Global site tag (gtag.js) - Google Analytics -->
@@ -10,69 +11,90 @@
 		gtag('config', 'UA-159979228-2');
 	</script>
 	<script src="resources/scripts/calculator.js?v=20240128"></script>
-	<title>Calculator</title>
-	<meta charset="Unicode" />
+	<title>Beat Calculator | BPM to Milliseconds</title>
+	<meta charset="UTF-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no" />
 	<meta http-equiv="X-UA-Compatible" content="IE=9" />
 	<meta name="theme-color" content="black"><!-- Chrome, Firefox OS and Opera-->
 	<meta name="msapplication-navbutton-color" content="black"><!-- Windows Phone -->
 	<meta name="apple-mobile-web-app-status-bar-style" content="black"><!-- iOS Safari -->
 
-	<meta name="description" content="Convert Tempo to Milliseconds" />
+	<meta name="description" content="Convert between BPM and milliseconds for straight, dotted and triplet note values with the Beat Calculator." />
 	<meta name="robots" content="index, follow" />
 	<meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
 	<meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
 	<meta name="keywords" content="convert tempo,calculate delay,ms,guitar effects,digital delay" />
 	<meta property="og:locale" content="en_US" />
-	<meta property="og:type" content="article" />
+	<link rel="canonical" href="https://hmon.ir/beat/calculator.htm" />
+	<meta property="og:type" content="website" />
 	<meta property="og:site_name" content="hmon.ir" />
-	<meta property="og:title" content="Convert BPM to ms|Calculate delay time" />
-	<meta property="og:url" content="http://hmon.ir/beat/calculate.htm" />
-	<meta property="article:publisher" content="https://instagram.com/hmontaz/" />
-	<meta property="article:author" content="https://instagram.com/hmontaz/" />
+	<meta property="og:title" content="Beat Calculator | BPM to Milliseconds" />
+	<meta property="og:description" content="Convert between BPM and milliseconds for straight, dotted and triplet note values with the Beat Calculator." />
+	<meta property="og:url" content="https://hmon.ir/beat/calculator.htm" />
+	<meta property="og:image" content="https://hmon.ir/resources/images/beat-calculator.png" />
+	<meta property="og:image:alt" content="Beat Calculator tempo and delay time controls" />
+	<meta name="twitter:card" content="summary" />
+	<meta name="twitter:title" content="Beat Calculator | BPM to Milliseconds" />
+	<meta name="twitter:description" content="Convert between BPM and milliseconds for straight, dotted and triplet note values with the Beat Calculator." />
+	<meta name="twitter:image" content="https://hmon.ir/resources/images/beat-calculator.png" />
 	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.js"></script>
+	<link href="../resources/stylesheets/theme_dark.css?v=2" rel="stylesheet" />
 	<style>
-		* {
-			padding: 0;
-			margin: 0;
-			font-family: tahoma, Verdana;
-			color: white;
-			-webkit-touch-callout: none;
-			/* iOS Safari */
-			-webkit-user-select: none;
-			/* Safari */
-			-khtml-user-select: none;
-			/* Konqueror HTML */
-			-moz-user-select: none;
-			/* Old versions of Firefox */
-			-ms-user-select: none;
-			/* Internet Explorer/Edge */
-			user-select: none;
-			/* Non-prefixed version, currently
-									supported by Chrome, Opera and Firefox */
+		body.site-page {
+			display: flow-root;
 		}
 
-		table {
+		.calculator-page.card {
+			box-sizing: border-box;
+			display: block;
+			width: auto;
+			max-width: 900px;
+			height: auto;
+			margin: 16px auto;
+			padding: 18px 24px;
+			overflow: visible;
+		}
+
+		.calculator-page h1, .calculator-page p {
+			margin-top: 6px;
+		}
+
+		.calculator-widget {
+			width: fit-content;
+			max-width: 100%;
+			margin: 12px auto 0;
+			padding: 10px;
+			box-sizing: border-box;
+			border: 1px solid #e85a1c;
+			border-radius: 12px;
+			background: black;
+			color: #edf5ff;
+			text-align: center;
+			-webkit-touch-callout: none;
+			-webkit-user-select: none;
+			user-select: none;
+		}
+
+		.calculator-widget table {
 			border-collapse: collapse;
 			display: inline-block;
 		}
 
-			table td {
-				padding: 0px;
-			}
-
-		body {
-			background-color: black;
+		.calculator-widget td {
+			padding: 0;
 		}
 
 		.digit {
+			display: block;
 			width: 32px;
+			background: #080e13;
 		}
 
 		.button {
-			color: white;
-			border: solid 1px gray;
+			color: #e85a1c;
+			border: solid 1px #e85a1c;
 			border-radius: 5px;
+			background: #080e13;
 			text-align: center;
 			padding: 2px;
 			margin: 1px;
@@ -81,17 +103,106 @@
 
 		*[id^=led_] {
 			width: 14px !important;
+			background: #080e13;
+		}
+
+		.feel-control table {
+			display: table;
+			margin: 0 auto;
+		}
+
+		.feel-control td {
+			height: 14px;
+			text-align: center;
+			vertical-align: middle;
+			line-height: 1;
+		}
+
+		.feel-control img {
+			display: block;
+		}
+
+		[id^="btn_base_"] > div:first-child img {
+			transform: translateY(3px);
+		}
+
+		.calculator-controls {
+			width: max-content;
+			margin: 0 auto;
+			zoom: 1;
+		}
+
+		.calculator-controls, .calculator-controls * {
+			font-family: tahoma, Verdana;
+			color: #e85a1c;
+		}
+
+		.calculator-page .page-info {
+			margin-top: 10px;
+			text-align: center;
+			font-size: 12px;
+		}
+
+		@media (min-width: 600px) {
+			.calculator-page.card {
+				display: grid;
+				grid-template-columns: minmax(0, 1fr) auto;
+				grid-template-rows: auto auto auto 1fr auto;
+				column-gap: 24px;
+			}
+
+			.calculator-page > a {
+				grid-area: 1 / 1;
+			}
+
+			.calculator-page h1 {
+				grid-area: 2 / 1;
+			}
+
+			.calculator-page p {
+				grid-area: 3 / 1;
+			}
+
+			.calculator-widget {
+				grid-area: 1 / 2 / 5;
+				margin-top: 0;
+			}
+
+			.calculator-page .page-info {
+				grid-area: 5 / 2;
+			}
+		}
+
+		@media (max-width: 932px) {
+			.calculator-page.card {
+				margin: 12px;
+			}
+		}
+
+		@media (max-width: 450px) {
+			.calculator-page.card {
+				padding: 16px;
+			}
+
+			.calculator-widget {
+				padding: 10px;
+			}
+
 		}
 	</style>
 </head>
 
-<body style="padding:70px 50px 50px 50px;">
-	<div>
-		<div style="zoom:1.75;text-align:center;">
+<body class="site-page">
+	<main class="card calculator-page">
+		<a href="../index.html">← Back to home</a>
+		<h1>Beat Calculator</h1>
+		<p>Convert between tempo and delay time, with straight, dotted and triplet note values.</p>
+		<div class="calculator-widget">
+		<div class="calculator-controls">
 			<table>
 				<tr>
 					<td>
-						<div class="button" style="padding:0px;overflow:hidden;">
+						<div class="button feel-control" style="padding:0px;overflow:hidden;">
 							<table style="font-size:8px;color:#d33;">
 								<tr id="btn_factor_1">
 									<td><img id="led_factor_1" src="../resources/images/leds/rect-green-off.svg" /></td>
@@ -111,19 +222,19 @@
 					<td></td>
 					<td>
 						<div class="button" id="btn_base_1">
-							<div><img style="max-width:16px;" src="resources/images/note-whole.svg" /></div>
+							<div><img style="max-width:16px;" src="resources/images/note-whole.svg?v=2" /></div>
 							<div><img id="led_base_1" src="../resources/images/leds/rect-red-off.svg" /></div>
 						</div>
 					</td>
 					<td>
 						<div class="button" id="btn_base_2">
-							<div><img style="max-width:16px;" src="resources/images/note-half.svg" /></div>
+							<div><img style="max-width:16px;" src="resources/images/note-half.svg?v=2" /></div>
 							<div><img id="led_base_2" src="../resources/images/leds/rect-red-off.svg" /></div>
 						</div>
 					</td>
 					<td>
 						<div class="button" id="btn_base_4">
-							<div><img style="max-width:16px;" src="resources/images/note-quarter.svg" /></div>
+							<div><img style="max-width:16px;" src="resources/images/note-quarter.svg?v=2" /></div>
 							<div><img id="led_base_4" src="../resources/images/leds/rect-red-off.svg" /></div>
 						</div>
 					</td>
@@ -134,19 +245,19 @@
 					<td></td>
 					<td>
 						<div class="button" id="btn_base_8">
-							<div><img style="max-width:16px;" src="resources/images/note-eighth.svg" /></div>
+							<div><img style="max-width:16px;" src="resources/images/note-eighth.svg?v=2" /></div>
 							<div><img id="led_base_8" src="../resources/images/leds/rect-red-off.svg" /></div>
 						</div>
 					</td>
 					<td>
 						<div class="button" id="btn_base_16">
-							<div><img style="max-width:16px;" src="resources/images/note-sixteenth.svg" /></div>
+							<div><img style="max-width:16px;" src="resources/images/note-sixteenth.svg?v=2" /></div>
 							<div><img id="led_base_16" src="../resources/images/leds/rect-red-off.svg" /></div>
 						</div>
 					</td>
 					<td>
 						<div class="button" id="btn_base_32">
-							<div><img style="max-width:16px;" src="resources/images/note-32nd.svg" /></div>
+							<div><img style="max-width:16px;" src="resources/images/note-32nd.svg?v=2" /></div>
 							<div><img id="led_base_32" src="../resources/images/leds/rect-red-off.svg" /></div>
 						</div>
 					</td>
@@ -155,16 +266,16 @@
 				<tr>
 					<td></td>
 					<td>
-						<div class="button" onClick="BeatCalculator.add_bpm(+100);"><img src="resources/images/angle-up.svg" style="width:16px;" /></div>
+						<div class="button" onClick="BeatCalculator.add_bpm(+100);"><img src="resources/images/angle-up.svg?v=2" style="width:16px;" /></div>
 					</td>
 					<td>
-						<div class="button" onClick="BeatCalculator.add_bpm(+10);"><img src="resources/images/angle-up.svg" style="width:16px;" /></div>
+						<div class="button" onClick="BeatCalculator.add_bpm(+10);"><img src="resources/images/angle-up.svg?v=2" style="width:16px;" /></div>
 					</td>
 					<td>
-						<div class="button" onClick="BeatCalculator.add_bpm(+1);"><img src="resources/images/angle-up.svg" style="width:16px;" /></div>
+						<div class="button" onClick="BeatCalculator.add_bpm(+1);"><img src="resources/images/angle-up.svg?v=2" style="width:16px;" /></div>
 					</td>
 					<td>
-						<div class="button" onClick="BeatCalculator.add_bpm(+0.1);"><img src="resources/images/angle-up.svg" style="width:16px;" /></div>
+						<div class="button" onClick="BeatCalculator.add_bpm(+0.1);"><img src="resources/images/angle-up.svg?v=2" style="width:16px;" /></div>
 					</td>
 					<td></td>
 				</tr>
@@ -179,20 +290,20 @@
 				<tr>
 					<td></td>
 					<td>
-						<div class="button" onClick="BeatCalculator.add_bpm(-100);"><img src="resources/images/angle-down.svg" style="width:16px;" /></div>
+						<div class="button" onClick="BeatCalculator.add_bpm(-100);"><img src="resources/images/angle-down.svg?v=2" style="width:16px;" /></div>
 					</td>
 					<td>
-						<div class="button" onClick="BeatCalculator.add_bpm(-10);"><img src="resources/images/angle-down.svg" style="width:16px;" /></div>
+						<div class="button" onClick="BeatCalculator.add_bpm(-10);"><img src="resources/images/angle-down.svg?v=2" style="width:16px;" /></div>
 					</td>
 					<td>
-						<div class="button" onClick="BeatCalculator.add_bpm(-1);"><img src="resources/images/angle-down.svg" style="width:16px;" /></div>
+						<div class="button" onClick="BeatCalculator.add_bpm(-1);"><img src="resources/images/angle-down.svg?v=2" style="width:16px;" /></div>
 					</td>
 					<td>
-						<div class="button" onClick="BeatCalculator.add_bpm(-0.1);"><img src="resources/images/angle-down.svg" style="width:16px;" /></div>
+						<div class="button" onClick="BeatCalculator.add_bpm(-0.1);"><img src="resources/images/angle-down.svg?v=2" style="width:16px;" /></div>
 					</td>
 					<td></td>
 				</tr>
-				<tr style="height:50px;">
+				<tr style="height:20px;">
 					<td></td>
 					<td></td>
 					<td></td>
@@ -202,19 +313,19 @@
 				<tr>
 				<tr>
 					<td>
-						<div class="button" onClick="BeatCalculator.add_ms(+10000);"><img src="resources/images/angle-up.svg" style="width:16px;" /></div>
+						<div class="button" onClick="BeatCalculator.add_ms(+10000);"><img src="resources/images/angle-up.svg?v=2" style="width:16px;" /></div>
 					</td>
 					<td>
-						<div class="button" onClick="BeatCalculator.add_ms(+1000);"><img src="resources/images/angle-up.svg" style="width:16px;" /></div>
+						<div class="button" onClick="BeatCalculator.add_ms(+1000);"><img src="resources/images/angle-up.svg?v=2" style="width:16px;" /></div>
 					</td>
 					<td>
-						<div class="button" onClick="BeatCalculator.add_ms(+100);"><img src="resources/images/angle-up.svg" style="width:16px;" /></div>
+						<div class="button" onClick="BeatCalculator.add_ms(+100);"><img src="resources/images/angle-up.svg?v=2" style="width:16px;" /></div>
 					</td>
 					<td>
-						<div class="button" onClick="BeatCalculator.add_ms(+10);"><img src="resources/images/angle-up.svg" style="width:16px;" /></div>
+						<div class="button" onClick="BeatCalculator.add_ms(+10);"><img src="resources/images/angle-up.svg?v=2" style="width:16px;" /></div>
 					</td>
 					<td>
-						<div class="button" onClick="BeatCalculator.add_ms(+1);"><img src="resources/images/angle-up.svg" style="width:16px;" /></div>
+						<div class="button" onClick="BeatCalculator.add_ms(+1);"><img src="resources/images/angle-up.svg?v=2" style="width:16px;" /></div>
 					</td>
 					<td></td>
 				</tr>
@@ -228,34 +339,53 @@
 				</tr>
 				<tr>
 					<td>
-						<div class="button" onClick="BeatCalculator.add_ms(-10000);"><img src="resources/images/angle-down.svg" style="width:16px;" /></div>
+						<div class="button" onClick="BeatCalculator.add_ms(-10000);"><img src="resources/images/angle-down.svg?v=2" style="width:16px;" /></div>
 					</td>
 					<td>
-						<div class="button" onClick="BeatCalculator.add_ms(-1000);"><img src="resources/images/angle-down.svg" style="width:16px;" /></div>
+						<div class="button" onClick="BeatCalculator.add_ms(-1000);"><img src="resources/images/angle-down.svg?v=2" style="width:16px;" /></div>
 					</td>
 					<td>
-						<div class="button" onClick="BeatCalculator.add_ms(-100);"><img src="resources/images/angle-down.svg" style="width:16px;" /></div>
+						<div class="button" onClick="BeatCalculator.add_ms(-100);"><img src="resources/images/angle-down.svg?v=2" style="width:16px;" /></div>
 					</td>
 					<td>
-						<div class="button" onClick="BeatCalculator.add_ms(-10);"><img src="resources/images/angle-down.svg" style="width:16px;" /></div>
+						<div class="button" onClick="BeatCalculator.add_ms(-10);"><img src="resources/images/angle-down.svg?v=2" style="width:16px;" /></div>
 					</td>
 					<td>
-						<div class="button" onClick="BeatCalculator.add_ms(-1);"><img src="resources/images/angle-down.svg" style="width:16px;" /></div>
+						<div class="button" onClick="BeatCalculator.add_ms(-1);"><img src="resources/images/angle-down.svg?v=2" style="width:16px;" /></div>
 					</td>
 					<td></td>
 				</tr>
 			</table>
 		</div>
-		<div class='page-info' style="font-size:10px;color:#fdd;text-align:center;padding-top:50px;">
-			<div>
-				by <a href="https://www.hmon.ir" style="color:white;">Hossein Montazeri</a>
-			</div>
 		</div>
-	</div>
+		<div class="page-info">by <a href="https://www.hmon.ir">Hossein Montazeri</a></div>
+	</main>
 	<script>
+		function fitCalculator() {
+			var page = document.querySelector('.calculator-page');
+			var widget = document.querySelector('.calculator-widget');
+			var controls = document.querySelector('.calculator-controls');
+			controls.style.zoom = 1;
+
+			var pageStyle = getComputedStyle(page);
+			var widgetStyle = getComputedStyle(widget);
+			var controlsRect = controls.getBoundingClientRect();
+			var availableHeight = window.innerHeight - page.getBoundingClientRect().height + controlsRect.height
+				- parseFloat(pageStyle.marginTop) - parseFloat(pageStyle.marginBottom) - 2;
+			var availableWidth = page.clientWidth
+				- parseFloat(pageStyle.paddingLeft) - parseFloat(pageStyle.paddingRight)
+				- parseFloat(widgetStyle.paddingLeft) - parseFloat(widgetStyle.paddingRight)
+				- parseFloat(widgetStyle.borderLeftWidth) - parseFloat(widgetStyle.borderRightWidth) - 2;
+			var zoom = Math.min(1.75, availableHeight / controlsRect.height, availableWidth / controlsRect.width);
+			controls.style.zoom = Math.max(0.35, Math.floor(zoom * 1000) / 1000);
+		}
+
 		$(document).ready(function () {
 			BeatCalculator.init();
+			fitCalculator();
 		});
+		window.addEventListener('load', fitCalculator);
+		window.addEventListener('resize', fitCalculator);
 	</script>
 </body>
 

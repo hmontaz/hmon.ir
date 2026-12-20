@@ -84,8 +84,7 @@ var modes = [
 	{
 		"tonic": "B",
 		"mode": "Phrygian",
-		"videoId": "rUOoGTxVSuU",
-		"startTime": "8.5",
+		"videoId": "nAnsLT7W0Do",
 		"loudness": "0.7"
 	},
 	{

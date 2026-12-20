@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html>
+<html lang="en" class="site-theme">
 <head>
 	<!-- Global site tag (gtag.js) - Google Analytics -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-159979228-2"></script>
@@ -12,6 +12,67 @@
 	</script>
 	<title>Harmonious Mayhem</title>
 	<link href="resources/stylesheets/theme_dark.css?v=20240512" rel="stylesheet" />
+	<link href="../../resources/stylesheets/theme_dark.css?v=2" rel="stylesheet" />
+	<style>
+		html {
+			background-color: #09111f;
+		}
+		.music-page.card {
+			box-sizing: border-box;
+			display: block;
+			width: auto;
+			max-width: 900px;
+			height: auto;
+			margin: 16px auto;
+			padding: 24px;
+			overflow: visible;
+		}
+		.music-page .music-logo {
+			display: block;
+			width: 300px;
+			max-width: 100%;
+			height: auto;
+			margin: 16px auto;
+		}
+		.music-page .album {
+			box-sizing: border-box;
+			max-width: 100%;
+			padding: 16px;
+			border-color: #293b53;
+			border-radius: 12px;
+			background: #111d2e;
+		}
+		.music-page .album-cover {
+			max-width: 100%;
+			height: auto;
+			border-radius: 8px;
+		}
+		.music-page .info-label, .music-page .info-value {
+			font-family: 'Segoe UI', Arial, sans-serif;
+			font-size: 14px;
+			color: #b9c7d9;
+		}
+		.music-page .info-value a {
+			color: #8bc7f5;
+		}
+		.music-page .links-panel {
+			position: static;
+			display: flex;
+			flex-wrap: wrap;
+			gap: 16px;
+			margin-top: 16px;
+			padding: 0;
+			background: transparent;
+		}
+		.music-page .social-button {
+			font-size: 32px;
+		}
+		@media (max-width: 932px) {
+			.music-page.card {
+				margin: 12px;
+			}
+		}
+	</style>
 
 	<meta name="mobile-web-app-capable" content="yes" />
 	<meta name="apple-mobile-web-app-capable" content="yes" />
@@ -26,41 +87,41 @@
 	<meta name="keywords" content="Harmonious Mayhem" />
 	<meta property="og:locale" content="en_US" />
 	<meta property="og:type" content="article" />
-	<meta property="og:image" content="http://hmon.ir/harmoniousmayhem/resources/images/icon.png" />
+	<meta property="og:image" content="http://hmon.ir/mymusic/harmoniousmayhem/resources/images/icon.png" />
 	<meta property="og:site_name" content="hmon.ir" />
 	<meta property="og:title" content="Harmonious Mayhem" />
-	<meta property="og:url" content="http://hmon.ir/harmoniousmayhem/index.html" />
+	<meta property="og:url" content="http://hmon.ir/mymusic/harmoniousmayhem/index.html" />
 	<meta property="og:description" content="Harmonious Mayhem" />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta property="article:publisher" content="https://instagram.com/hmdpurple/" />
 	<meta property="article:author" content="https://instagram.com/hmontaz/" />
 </head>
 
-<body>
-	<div style="text-align:center;">
-		<img src="resources/images/logo_dark.svg" style="width:300px" />
-	</div>
+<body class="site-page">
+	<main class="card music-page">
+	<a href="../../index.html">← Back to home</a>
+	<img src="resources/images/logo_dark.svg" class="music-logo" alt="Harmonious Mayhem" />
 	<div class="album">
 		<div>
-			<img src="resources/images/artworks/perpetual_departures.jpg" class="album-cover" />
+			<img src="resources/images/artworks/perpetual_departures.jpg" class="album-cover" alt="Perpetual Departures cover artwork" />
 		</div>
 		<table>
 			<tr>
 				<td>
 					<a href="https://music.youtube.com/watch?v=dr_NVZErF9s" class="platform_link" target="_blank">
-						<img src="../resources/images/icons/youtube-music.svg" />
+						<img src="../../resources/images/icons/youtube-music.svg" />
 					</a>
 				</td>
 				<td>
 					<a href="https://www.youtube.com/watch?v=dr_NVZErF9s" class="platform_link" target="_blank">
-						<img src="../resources/images/icons/youtube.svg" />
+						<img src="../../resources/images/icons/youtube.svg" />
 					</a>
 				</td>
 			</tr>
 			<tr>
 				<td>
 					<a href="https://open.spotify.com/track/08cjUFmqcuLAs3TjdSULmC" class="platform_link" target="_blank">
-						<img src="../resources/images/icons/spotify.svg" />
+						<img src="../../resources/images/icons/spotify.svg" />
 					</a>
 				</td>
 				<td></td>
@@ -68,7 +129,7 @@
 			<tr>
 				<td>
 					<a href="https://music.apple.com/us/album/perpetual-departures/1738897205" class="platform_link" target="_blank">
-						<img src="../resources/images/icons/apple-music.svg" />
+						<img src="../../resources/images/icons/apple-music.svg" />
 					</a>
 				</td>
 				<td></td>
@@ -76,7 +137,7 @@
 			<tr>
 				<td>
 					<a href="https://music.amazon.ca/albums/B0CZLKDVT4" class="platform_link" target="_blank">
-						<img src="../resources/images/icons/amazon-music.svg" />
+						<img src="../../resources/images/icons/amazon-music.svg" />
 					</a>
 				</td>
 				<td></td>
@@ -111,44 +172,23 @@
 			</tr>
 		</table>
 	</div>
-	<div class="links-panel">
-		<table>
-			<tr>
-				<td>
-					<a href="https://soundcloud.com/harmoniousmayhem" title="Sound Cloud" target="_blank" class="social-button">
-						<i class="hmg-soundcloud"></i>
-					</a>
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<a href="https://www.instagram.com/harmonious.mayhem" title="Instagram" target="_blank" class="social-button">
-						<i class="hmg-instagram"></i>
-					</a>
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<a href="https://open.spotify.com/artist/2HUTDl1nLSu33TjIWFWNot" title="Spitify" target="_blank" class="social-button">
-						<span class="hmg-spotify-logo"></span>
-					</a>
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<a href="https://music.apple.com/us/artist/1738897207" title="Apple Music" target="_blank" class="social-button">
-						<i class="hmg-brand-apple"></i>
-					</a>
-				</td>
-			</tr>
-			<tr>
-				<td>
-					<a href="https://music.amazon.ca/artists/B0CZLL6ZQK" title="Amazon" target="_blank" class="social-button">
-						<i class="hmg-amazon-music-sqare"></i>
-					</a>
-				</td>
-			</tr>
-		</table>
-	</div>
+	<nav class="links-panel" aria-label="Harmonious Mayhem social links">
+		<a href="https://soundcloud.com/harmoniousmayhem" title="SoundCloud" aria-label="SoundCloud" target="_blank" class="social-button">
+			<i class="hmg-soundcloud"></i>
+		</a>
+		<a href="https://www.instagram.com/harmonious.mayhem" title="Instagram" aria-label="Instagram" target="_blank" class="social-button">
+			<i class="hmg-instagram"></i>
+		</a>
+		<a href="https://open.spotify.com/artist/2HUTDl1nLSu33TjIWFWNot" title="Spotify" aria-label="Spotify" target="_blank" class="social-button">
+			<span class="hmg-spotify-logo"></span>
+		</a>
+		<a href="https://music.apple.com/us/artist/1738897207" title="Apple Music" aria-label="Apple Music" target="_blank" class="social-button">
+			<i class="hmg-brand-apple"></i>
+		</a>
+		<a href="https://music.amazon.ca/artists/B0CZLL6ZQK" title="Amazon" aria-label="Amazon" target="_blank" class="social-button">
+			<i class="hmg-amazon-music-sqare"></i>
+		</a>
+	</nav>
+	</main>
 </body>
 </html>

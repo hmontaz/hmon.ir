@@ -32,11 +32,11 @@
 	},
 	//Harmonious Mayhem
 	{
-		"outputFileName": "harmoniousmayhem/resources/stylesheets/theme_dark.css",
+		"outputFileName": "mymusic/harmoniousmayhem/resources/stylesheets/theme_dark.css",
 		"inputFiles": [
 			"resources/hm-glyphs/style.css",
-			"harmoniousmayhem/resources/stylesheets/base/default.css",
-			"harmoniousmayhem/resources/stylesheets/base/dark.css"
+			"mymusic/harmoniousmayhem/resources/stylesheets/base/default.css",
+			"mymusic/harmoniousmayhem/resources/stylesheets/base/dark.css"
 		]
 	}
 ]

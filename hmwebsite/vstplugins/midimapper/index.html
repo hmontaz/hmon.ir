@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en-US" class="site-theme">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>MIDI Mapper | VST3 MIDI Chord Mapping Plugin</title>
+	<meta name="description" content="Map MIDI notes to custom chords and voicings with MIDI Mapper, a free, open-source VST3 MIDI effect for hands-free performance." />
+	<link rel="canonical" href="https://hmon.ir/vstplugins/midimapper/" />
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content="hmon.ir" />
+	<meta property="og:title" content="MIDI Mapper | VST3 MIDI Chord Mapping Plugin" />
+	<meta property="og:description" content="Map MIDI notes to custom chords and voicings with MIDI Mapper, a free, open-source VST3 MIDI effect for hands-free performance." />
+	<meta property="og:url" content="https://hmon.ir/vstplugins/midimapper/" />
+	<meta property="og:image" content="https://hmon.ir/vstplugins/midimapper/images/screenshots/edit-mapping.png" />
+	<meta property="og:image:alt" content="MIDI Mapper editing an input note and its output chord" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="MIDI Mapper | VST3 MIDI Chord Mapping Plugin" />
+	<meta name="twitter:description" content="Map MIDI notes to custom chords and voicings with MIDI Mapper, a free, open-source VST3 MIDI effect for hands-free performance." />
+	<meta name="twitter:image" content="https://hmon.ir/vstplugins/midimapper/images/screenshots/edit-mapping.png" />
+	<link href="../../resources/stylesheets/theme_dark.css?v=2" rel="stylesheet" />
+	<link href="../../resources/stylesheets/lightbox.css" rel="stylesheet" />
+	<link href="../../resources/stylesheets/donate.css" rel="stylesheet" />
+	<script src="../../resources/scripts/lightbox.js" defer></script>
+	<style>
+		.plugin-page.card {
+			box-sizing: border-box;
+			display: block;
+			width: auto;
+			max-width: 900px;
+			height: auto;
+			margin: 16px auto;
+			padding: 24px;
+			line-height: 1.5;
+			overflow: visible;
+		}
+		.plugin-page h1, .plugin-page h2 {
+			color: white;
+		}
+		.plugin-header {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+		}
+		.plugin-page h2 {
+			font-size: 1.25em;
+			margin-top: 24px;
+		}
+		.plugin-page p, .plugin-page ul, .plugin-page .gallery {
+			margin-top: 12px;
+		}
+		.plugin-page ul {
+			padding-left: 24px;
+		}
+		.gallery {
+			display: grid;
+			gap: 12px;
+		}
+		.gallery img {
+			display: block;
+			width: 100%;
+			height: auto;
+		}
+		.gallery-controls:not([hidden]) {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 16px;
+		}
+		.gallery-controls button {
+			border: 1px solid #666;
+			background: #222;
+			color: #eee;
+			cursor: pointer;
+		}
+		.plugin-page button {
+			margin-top: 12px;
+			padding: 8px 14px;
+		}
+		@media (max-width: 932px) {
+			.plugin-page.card {
+				margin: 12px;
+			}
+		}
+	</style>
+</head>
+<body class="site-page">
+	<main class="card plugin-page">
+		<div class="plugin-header">
+			<a href="../../index.html">← Back to home</a>
+			<a href="https://paypal.me/hmontaz" target="_blank" rel="noopener noreferrer" class="donate-button">Donate</a>
+		</div>
+		<h1>MIDI Mapper</h1>
+		<p>One note. Any chord.</p>
+
+		<p>As a guitarist, I wanted a way to play chord progressions with my feet while keeping both hands free to play guitar. So I developed MIDI Mapper.</p>
+		<p>Originally designed with the Studiologic MP-117 MIDI pedalboard in mind, MIDI Mapper is a free, open-source, lightweight VST3 plugin that lets you assign custom chords and voicings to individual notes on any MIDI controller.</p>
+		<p>Whether you're accompanying yourself, experimenting with harmony, or adding another layer to a live performance, MIDI Mapper lets you build a setup around the way you play, without being tied to backing tracks or a click.</p>
+
+		<h2>Features</h2>
+		<ul>
+			<li>Custom chord mappings</li>
+			<li>MIDI Learn for both input and output notes</li>
+			<li>Latch mode for hands-free chord changes</li>
+			<li>Octave-independent mapping</li>
+			<li>Real-time visual feedback</li>
+			<li>Automatic chord recognition and naming</li>
+			<li>Configurable MIDI input and output channels</li>
+			<li>Chord auditioning</li>
+			<li>Settings and mappings saved with the DAW project</li>
+		</ul>
+
+		<h2>Screenshots</h2>
+		<div class="gallery" data-lightbox-gallery>
+			<div data-gallery-item>
+				<a href="images/screenshots/edit-mapping.png" data-lightbox data-description="Edit a mapping by choosing an input note and the notes in its output chord." target="_blank" rel="noopener">
+					<img src="images/screenshots/edit-mapping.png" alt="MIDI Mapper in edit mode, showing an input note and output chord" />
+				</a>
+			</div>
+			<div data-gallery-item>
+				<a href="images/screenshots/selected-mapping.png" data-lightbox data-description="Select a mapping to see its input note and output chord." target="_blank" rel="noopener">
+					<img src="images/screenshots/selected-mapping.png" alt="MIDI Mapper with a chord mapping selected" />
+				</a>
+			</div>
+			<div data-gallery-item>
+				<a href="images/screenshots/mapping-overview.png" data-lightbox data-description="View the input keyboard, output chord and list of mappings." target="_blank" rel="noopener">
+					<img src="images/screenshots/mapping-overview.png" alt="MIDI Mapper overview and mappings" />
+				</a>
+			</div>
+			<div class="gallery-controls" hidden>
+				<button type="button" class="gallery-previous" aria-label="Previous screenshot">Previous</button>
+				<span class="gallery-counter" aria-live="polite"></span>
+				<button type="button" class="gallery-next" aria-label="Next screenshot">Next</button>
+			</div>
+		</div>
+
+		<h2>Technical information</h2>
+		<ul>
+			<li>Format: VST3</li>
+			<li>Type: MIDI Effect</li>
+			<li>Platform: Windows 64-bit</li>
+		</ul>
+		<p>Requires a compatible host with VST3 MIDI routing support.</p>
+		<p>MIDI Mapper does not generate audio itself. Its MIDI output must be routed to a virtual instrument or external sound module.</p>
+
+		<h2>Download</h2>
+		<ul>
+			<li><a href="downloads/vst3_64bit/MIDI%20Mapper.vst3" download>VST3 for Windows 64-bit</a></li>
+			<li><a href="downloads/vst3_32bit/MIDI%20Mapper.vst3" download>VST3 for Windows 32-bit</a></li>
+			<li><a href="downloads/vst2_64bit/MIDI%20Mapper.dll" download>VST2 for Windows 64-bit</a></li>
+			<li><a href="downloads/vst2_32bit/MIDI%20Mapper.dll" download>VST2 for Windows 32-bit</a></li>
+		</ul>
+		<p>Additional downloads require their corresponding files to be published.</p>
+
+	</main>
+	<script>
+		(function () {
+			var gallery = document.querySelector('.gallery');
+			var items = gallery.querySelectorAll('[data-gallery-item]');
+			var controls = gallery.querySelector('.gallery-controls');
+			var counter = gallery.querySelector('.gallery-counter');
+			var index = 0;
+
+			function showImage() {
+				items.forEach(function (item, itemIndex) {
+					item.hidden = itemIndex !== index;
+				});
+				counter.textContent = (index + 1) + ' / ' + items.length;
+			}
+
+			if (items.length > 1) {
+				gallery.querySelector('.gallery-previous').addEventListener('click', function () {
+					index = (index - 1 + items.length) % items.length;
+					showImage();
+				});
+				gallery.querySelector('.gallery-next').addEventListener('click', function () {
+					index = (index + 1) % items.length;
+					showImage();
+				});
+				showImage();
+				controls.hidden = false;
+			}
+		})();
+	</script>
+</body>
+</html>

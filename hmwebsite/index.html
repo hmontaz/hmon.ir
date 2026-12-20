@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="en-US" class="site-theme">
 <head>
 	<!-- Global site tag (gtag.js) - Google Analytics -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-159979228-2"></script>
@@ -11,29 +11,34 @@
 
 		gtag('config', 'UA-159979228-2');
 	</script>
-	<title>H.M.</title>
+	<title>Hossein Montazeri | Music Tools, VST Plugins &amp; Code</title>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no" />
 	<meta http-equiv="X-UA-Compatible" content="IE=9" />
 
-	<meta name="description" content="Hossein Montazeri's Personal Website" />
+	<meta name="description" content="Explore Hossein Montazeri's music tools, free open-source MIDI Mapper VST3 plugin, coding projects and music." />
 	<meta name="robots" content="index, follow" />
 	<meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
 	<meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-	<meta name="keywords" content="music,digitech,whammy,line 6 helix,calculate,midi,main" />
 	<meta property="og:locale" content="en_US" />
-	<meta property="og:type" content="article" />
+	<link rel="canonical" href="https://hmon.ir/" />
+	<meta property="og:type" content="website" />
 	<meta property="og:site_name" content="hmon.ir" />
-	<meta property="og:title" content="Personal Website for Hossein Montazeri" />
-	<meta property="og:url" content="http://hmon.ir/default.html" />
-	<meta property="article:publisher" content="https://instagram.com/h.montaz/" />
-	<meta property="article:author" content="https://instagram.com/h.montaz/" />
+	<meta property="og:title" content="Hossein Montazeri | Music Tools, VST Plugins &amp; Code" />
+	<meta property="og:description" content="Explore Hossein Montazeri's music tools, free open-source MIDI Mapper VST3 plugin, coding projects and music." />
+	<meta property="og:url" content="https://hmon.ir/" />
+	<meta property="og:image" content="https://hmon.ir/resources/images/fretboard-preview.png" />
+	<meta property="og:image:alt" content="Fretboard music tool preview" />
+	<meta name="twitter:card" content="summary" />
+	<meta name="twitter:title" content="Hossein Montazeri | Music Tools, VST Plugins &amp; Code" />
+	<meta name="twitter:description" content="Explore Hossein Montazeri's music tools, free open-source MIDI Mapper VST3 plugin, coding projects and music." />
+	<meta name="twitter:image" content="https://hmon.ir/resources/images/fretboard-preview.png" />
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.js"></script>
-	<link href="resources/stylesheets/theme_dark.css" rel="stylesheet" />
+	<link href="resources/stylesheets/theme_dark.css?v=8" rel="stylesheet" />
 
 </head>
-<body>
+<body class="site-page home-page">
 	<div style="padding:10px">		
 		<div class="aboutme">
 			<h3>About Me</h3>
@@ -47,15 +52,16 @@
 		</div>
 	</div>
 	<div style="padding:0 10px 0 10px">
-		<div>
+		<div class="section-tabs">
 			<div class="section_button selected" sectionName="tools">🧰 Tools</div>
+			<div class="section_button" sectionName="vstPlugins">🎹 VST Plugins</div>
 			<div class="section_button" sectionName="codeLab">💻 Code Lab</div>
 			<div class="section_button" sectionName="music">🎵 My Music</div>
 			<div class="section_button" sectionName="about">About</div>
 		</div>
 	</div>
 	<section style="vertical-align:top;" sectionName="tools">
-		<div class="card">
+		<div class="card effects-finder-card">
 			<a href="helix/fx_finder.htm" title="Helix Effect Finder" target="_blank">
 				<h4>Helix Effect Finder</h4>
 			</a>
@@ -65,71 +71,84 @@
 					List of Line 6 Helix effects & blocks with search and filter capability, including images, description and real world counterparts
 				</div>
 				<a href="helix/fx_finder.htm" title="Helix Effect Finder" target="_blank">
-					<img src="resources/images/helix-fx-finder.png" style="width:250px" />
+					<img src="resources/images/helix-fx-finder.png" alt="Helix Effect Finder" style="width:100%" />
 				</a>
-				<br />
-				<br />
-				<iframe width="350" height="150" src="https://www.youtube.com/embed/WGa3Yyb-j4s"></iframe>
-				<iframe width="350" height="150" src="https://www.youtube.com/embed/wgsdMF9ZyEs"></iframe>
+				<div class="demo-links">
+					<a href="https://www.youtube.com/watch?v=WGa3Yyb-j4s" target="_blank" rel="noopener noreferrer">Watch demo 1</a>
+					<a href="https://www.youtube.com/watch?v=wgsdMF9ZyEs" target="_blank" rel="noopener noreferrer">Watch demo 2</a>
+				</div>
 			</div>
 		</div>
-		<div class="card">
-			<h4>Whammy MIDI Assistant</h4>
-			<br>
-			<div>Interactive tool to easily find actual PC number to switch Digitech Whammy Pedal. It also allows you to directly control the pedal using a MIDI cable</div>
-			<div>
-				<!--<span>⚠</span>-->
-				<!--<span>⚠️</span>
-				<span>the link bellow is using HTTPS to allow midi capability, proceed to page when prompted.</span>-->
-			</div>
-			<br />
-			<br />
+		<div class="card linked-card image-card">
 			<a href="digitech/whammy.htm" title="Whammy MIDI Assistant" target="_blank">
-				<img src="resources/images/digitech-whammy.png" style="height:300px" />
+				<h4>Whammy MIDI Assistant</h4>
+				<br>
+				<div>Interactive tool to easily find actual PC number to switch Digitech Whammy Pedal. It also allows you to directly control the pedal using a MIDI cable</div>
+				<div>
+					<!--<span>⚠</span>-->
+					<!--<span>⚠️</span>
+					<span>the link bellow is using HTTPS to allow midi capability, proceed to page when prompted.</span>-->
+				</div>
+				<br />
+				<br />
+				<img class="card-image" src="resources/images/digitech-whammy.png" alt="" />
 			</a>
 		</div>
-		<div class="card">
-			<h4>Beat Calculator</h4>
-			<br />
-			<div>
-				Convert BPM to ms and vise versa using this tool
-			</div>
-			<br />
-			<a href="beat/calculator.htm" target="_blank">
-				<img src="resources/images/beat-calculator.png" style="width:250px;" />
+		<div class="card linked-card image-card">
+			<a href="beat/calculator.htm">
+				<h4>Beat Calculator</h4>
+				<br />
+				<div>
+					Convert BPM to ms and vise versa using this tool
+				</div>
+				<br />
+				<img class="card-image" src="resources/images/beat-calculator.png" alt="" />
 			</a>
 		</div>
-		<div class="card">
-			<h4>Fretboard</h4>
-			<br />
-			<div>
-				A powerful tool for guitarists and composers to map out musical ideas directly on the fretboard. This interactive visualizer links guitar neck and piano keyboard views, helping you understand note positions, chord shapes, and scales across both instruments. Supports MIDI keyboard input and allows exporting your layouts for sharing or practice. Ideal for songwriting, teaching, or exploring new fretboard patterns.
-			</div>
-			<br />
+		<div class="card linked-card image-card">
 			<a href="fretboard/fretboard.html" target="_blank">
-				<img src="resources/images/fretboard-preview.png" style="width:200px" />
+				<h4>Fretboard</h4>
+				<br />
+				<div>
+					A powerful tool for guitarists and composers to map out musical ideas directly on the fretboard. This interactive visualizer links guitar neck and piano keyboard views, helping you understand note positions, chord shapes, and scales across both instruments. Supports MIDI keyboard input and allows exporting your layouts for sharing or practice. Ideal for songwriting, teaching, or exploring new fretboard patterns.
+				</div>
+				<br />
+				<img class="card-image" src="resources/images/fretboard-preview.png" alt="" />
 			</a>
 		</div>
-		<div class="card">
-			<h4>Guitar Chord Voicings</h4>
-			<br />
-			<div>
-				Guitar Chord Voicing Reference
-			</div>
-			<br />
+		<div class="card linked-card">
 			<a href="chords/default.htm" target="_blank">
-				<img src="resources/images/chord-voicings.png" style="width:350px" />
+				<h4>Guitar Chord Voicings</h4>
+				<br />
+				<div>
+					Guitar Chord Voicing Reference
+				</div>
+				<br />
+				<img src="resources/images/chord-voicings.png" alt="" style="width:350px" />
 			</a>
 		</div>
-		<div class="card">
-			<h4>Mode Craft</h4>
-			<br />
-			<div>
-				Enhance your mode mastery with diverse backing tracks covering every key. Explore and practice modes seamlessly, supported by dynamic backing arrangements designed to elevate your musical journey.
-			</div>
-			<br />
-			<a href="modecraft/index.htm" target="_blank">
-				<img src="resources/images/mode-craft.png" style="width:200px" />
+		<div class="card linked-card image-card">
+			<a href="modecraft" target="_blank">
+				<h4>Mode Craft</h4>
+				<br />
+				<div>
+					Enhance your mode mastery with diverse backing tracks covering every key. Explore and practice modes seamlessly, supported by dynamic backing arrangements designed to elevate your musical journey.
+				</div>
+				<br />
+				<img class="card-image" src="resources/images/mode-craft.png" alt="" />
+			</a>
+		</div>
+	</section>
+	<section sectionName="vstPlugins">
+		<div class="card plugin-card linked-card image-card">
+			<a href="vstplugins/midimapper">
+				<h4>MIDI Mapper</h4>
+				<br />
+				<div>
+					Map MIDI notes to custom chords and voicings with this free, open-source VST3 MIDI effect. Great for hands-free accompaniment, live performance and improvisation.
+				</div>
+				<br />
+				<img class="card-image" src="vstplugins/midimapper/images/MIDI-Mapper-Logo.png" alt="MIDI Mapper logo" />
 			</a>
 		</div>
 	</section>
@@ -147,34 +166,44 @@
 				Persian Date
 			</a>
 		</div>
-		<div class="card">
-			<h4>Black Folder Icons</h4>
-			<a href="icons/index.html?src=blackfolder" target="_blank">
-				<img src="resources/images/thumbnail-black folder.png" />
+		<div class="card linked-card">
+			<a href="icons/index.html">
+				<h4>Black Folder Icons</h4>
+				<br />
+				<div>Dark folder icons for organizing applications and projects. Download individual ICO files.</div>
+				<br />
+				<img src="resources/images/thumbnail-black folder.png" alt="Black folder icons preview" />
 			</a>
 		</div>
-		<div class="card">
-			<h4>DAW Track Icons</h4>
-			<a href="icons/index.html?src=daw" target="_blank">
-				<img src="resources/images/thumbnail-icons-daw.png" />
+		<div class="card linked-card">
+			<a href="icons/daw.html">
+				<h4>DAW Track Icons</h4>
+				<br />
+				<div>Icons for instruments, recording and other studio tracks. Download individual PNG files for your DAW.</div>
+				<br />
+				<img src="resources/images/thumbnail-icons-daw.png" alt="DAW track icons preview" />
 			</a>
 		</div>
 	</section>
 	<section sectionName="music">
 		<div class="card">
 			<h4>Naturium</h4>
-			<table>
+			<table style="width:100%; table-layout:fixed;">
+				<colgroup>
+					<col style="width:7.5em;" />
+					<col />
+				</colgroup>
 				<tr>
 					<td colspan="2">
 						<div style="text-align:center;">
-							<img src="resources/images/naturium-band.jpg" style="height:220px;" />
+							<img src="mymusic/naturium/images/naturium-band.jpg" style="height:220px;" />
 						</div>
 					</td>
 				</tr>
 				<tr valign="top">
 					<td>
 						<a href="https://open.spotify.com/album/6YvOX4mTnMe3RBzSBnGC2g" target="_blank">
-							<img src="resources/images/naturium-album.jpg" style="width:170px; border: solid 1px gray; border-radius: 3px;" />
+							<img src="mymusic/naturium/images/naturium-album.jpg" alt="Naturium album cover" style="width:7.5em; box-sizing:border-box; border: solid 1px gray; border-radius: 3px;" />
 						</a>
 					</td>
 					<td style="padding:5px;">
@@ -192,20 +221,27 @@
 				</tr>
 			</table>
 		</div>
-		<div class="card">
-			<a href="harmoniousmayhem/index.html">
+		<div class="card linked-card image-card">
+			<a href="mymusic/harmoniousmayhem">
 				<h4>Harmonious Mayhem</h4>
+				<br />
+				<div>
+					Listen to Perpetual Departures, featuring music by Hossein Montazeri.
+				</div>
+				<br />
+				<img id="harmonious-logo" class="card-image music-logo" src="mymusic/harmoniousmayhem/resources/images/harmonious_mayhem_small_white.svg" alt="" />
 			</a>
-			<br />
-			<div>
-				Harmonious Mayhem
-			</div>
-			<br />
-			<div style="text-align:center;">
-				<a href="harmoniousmayhem/index.html">
-					<img src="resources/images/harmonious_mayhem_small_white.svg" style="width:250px;" />
-				</a>
-			</div>
+		</div>
+		<div class="card linked-card image-card">
+			<a href="https://skeletoncrewband.ca/" target="_blank" rel="noopener noreferrer">
+				<h4>Skeleton Crew</h4>
+				<br />
+				<div>
+					Skeleton Crew is a Vancouver-based instrumental power trio blending progressive rock, hard rock, fusion, and funk. The band explores the space between intricate compositions and spontaneous improvisation.
+				</div>
+				<br />
+				<img id="skeleton-crew-logo" class="card-image" src="mymusic/skeletoncrew/images/skeletoncrew-logo.png" alt="Skeleton Crew logo" />
+			</a>
 		</div>
 	</section>
 	<section sectionName="about">
@@ -255,23 +291,43 @@
 		</div>
 	</section>
 	<script>
+		const harmoniousLogo = document.getElementById('harmonious-logo');
+		const skeletonCrewLogo = document.getElementById('skeleton-crew-logo');
+		new ResizeObserver(([entry]) => {
+			const { width, height } = entry.contentRect;
+			if (width && height) harmoniousLogo.style.maxWidth = `${Math.min(width, height) * 0.9}px`;
+		}).observe(skeletonCrewLogo);
+	</script>
+	<script>
 		function init() {
-			var name = localStorage.getItem('current_tab') || 'tools';
 			var sections = $('section[sectionName]');
 			var sectionNames = sections.map((i, el) => $(el).attr('sectionName')).get();
-			//console.log(sections.length, sectionNames);
+			var buttons = $('.section_button');
 
 			sections.each(function (_, el) {
 				var section = $(el);
-				var sectionName = section.attr('sectionName')
+				var sectionName = section.attr('sectionName');
 				var cards = section.children('div.card');
 				cards.each(function (_, card) {
-					$(card).attr('sectionName', sectionName)
-				})
-				console.log(sectionName, cards);
+					$(card).attr('sectionName', sectionName);
+				});
 			});
 
-			if (sectionNames.indexOf(name) == -1) name = 'tools';
+			function validName(value) {
+				if (!value) return null;
+				return sectionNames.find(function (sectionName) {
+					return sectionName.toLowerCase() === value.toLowerCase();
+				}) || null;
+			}
+
+			function nameFromUrl(historyName) {
+				var requested = new URL(window.location.href).searchParams.get('tab');
+				var selected = validName(requested);
+				if (requested !== null && !selected) console.warn('Unknown tab:', requested);
+				return selected || validName(historyName) || validName(localStorage.getItem('current_tab')) || 'tools';
+			}
+
+			var name = nameFromUrl();
 			function update() {
 				var cards = $('.card');
 				for (var i = 0; i < cards.length; i++) {
@@ -285,11 +341,25 @@
 				buttons.removeClass('selected');
 				$('.section_button[sectionName=' + name + ']').addClass('selected');
 			}
-			var buttons = $('.section_button');
+
+			function urlForTab(tab) {
+				var url = new URL(window.location.href);
+				url.searchParams.set('tab', tab);
+				return url.href;
+			}
+
+			window.history.replaceState(Object.assign({}, window.history.state, { homeTab: name }), '');
+			localStorage.setItem('current_tab', name);
 			buttons.click(function () {
-				buttons.removeClass('selected');
-				$(this).addClass('selected');
-				name = $(this).attr('sectionName');
+				var selected = $(this).attr('sectionName');
+				if (selected === name) return;
+				name = selected;
+				localStorage.setItem('current_tab', name);
+				window.history.pushState({ homeTab: name }, '', urlForTab(name));
+				update();
+			});
+			window.addEventListener('popstate', function (event) {
+				name = nameFromUrl(event.state && event.state.homeTab);
 				localStorage.setItem('current_tab', name);
 				update();
 			});

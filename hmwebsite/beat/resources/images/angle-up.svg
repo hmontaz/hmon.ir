@@ -55,13 +55,13 @@
      inkscape:groupmode="layer"
      inkscape:label="Layer 1">
     <path
-       style="fill:#959595;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       style="fill:#e85a1c;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        d="M 256,128 380.45079,252.45081 340.85281,292.04877 256,207.19596 l -84.85283,84.8528 -39.59796,-39.59797 z"
        id="path890"
        sodipodi:nodetypes="ccccccc"
        inkscape:transform-center-y="82.024388" />
     <rect
-       style="fill:#959595;fill-opacity:1;stroke-width:3;paint-order:markers fill stroke"
+       style="fill:#e85a1c;fill-opacity:1;stroke-width:3;paint-order:markers fill stroke"
        id="rect3340"
        width="32"
        height="32"
