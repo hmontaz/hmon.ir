@@ -80,26 +80,26 @@
      inkscape:groupmode="layer"
      inkscape:label="Layer 1">
     <path
-       style="fill:#e6e6e6;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0.199999;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       style="fill:#e85a1c;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0.199999;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
        d="m 285.31561,487.536 c 34.7734,-18.63649 53.30207,-52.37299 41.90433,-77.75191 -12.15754,-27.07087 -53.93418,-34.71073 -93.25138,-17.05339 -39.31709,17.65745 -61.35972,53.95866 -49.20217,81.02943 12.15764,27.07087 53.93418,34.71073 93.25138,17.05339 2.45729,-1.10357 4.9795,-2.0351 7.29784,-3.27752 z"
        id="path1"
        sodipodi:nodetypes="cscssc" />
     <g
        id="path2"
        transform="matrix(10.24,0,0,10.24,118.63689,3.11218)"
-       style="fill:#e6e6e6;fill-opacity:1;stroke-width:0.0976562">
+       style="fill:#e85a1c;fill-opacity:1;stroke-width:0.0976562">
       <path
-         style="color:#000000;fill:#e6e6e6;fill-opacity:1;stroke-width:0.0976562;-inkscape-stroke:none"
+         style="color:#000000;fill:#e85a1c;fill-opacity:1;stroke-width:0.0976562;-inkscape-stroke:none"
          d="M 19.947266,3.8964844 V 37.482422 Z"
          id="path3" />
       <path
-         style="color:#000000;fill:#e6e6e6;fill-opacity:1;stroke-width:0.0976562;-inkscape-stroke:none"
+         style="color:#000000;fill:#e85a1c;fill-opacity:1;stroke-width:0.0976562;-inkscape-stroke:none"
          d="M 19.197266,2.5814439 V 38.249375 l 0.75,3.027515 h 0.75 V 2.5814439 Z"
          id="path4"
          sodipodi:nodetypes="cccccc" />
     </g>
     <path
-       style="fill:#e6e6e6;stroke-width:1"
+       style="fill:#e85a1c;stroke-width:1"
        d="m 329.85678,32.00011 2.34206,11.533005 c 3.89834,19.196595 7.75192,27.815065 25.34694,45.208908 8.53229,8.434736 20.99762,20.156267 27.70074,26.047847 21.35271,18.76754 37.42575,43.09583 42.80331,64.78742 2.90378,11.71306 2.44553,35.54701 -1.03906,54.04235 -3.49862,18.56982 -3.49585,21.59307 0.0334,36.55807 4.16514,17.66134 3.9494,44.99941 -0.48026,60.85401 -5.84646,20.92568 -20.22888,46.86102 -23.95925,43.20492 -1.16906,-1.14577 -0.20285,-4.74609 3.19925,-11.9211 32.73613,-65.34272 -2.18379,-108.12747 -47.05016,-141.70672 l -28.89697,-21.38421 z m 86.48332,186.91683 c -0.48566,-11.01044 -1.97746,-23.06503 -3.43319,-27.742 -5.80365,-18.64603 -27.44291,-43.64513 -52.09761,-60.18663 -11.78195,-7.90483 -27.97045,-15.83169 -29.40413,-14.39801 -1.79769,1.7977 3.30784,20.61016 8.57775,31.60663 7.14817,14.91573 11.16817,19.87205 40.27793,49.65939 13.66925,13.98743 27.15245,28.82921 29.96267,32.98173 2.8102,4.15252 5.52931,7.55004 6.04244,7.55004 0.51313,0 0.5465,-8.76202 0.0741,-19.47115 z"
        id="path137"
        sodipodi:nodetypes="cssssssssccccssssssssss" />

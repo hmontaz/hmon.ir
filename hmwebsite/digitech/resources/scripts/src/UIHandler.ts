@@ -21,24 +21,28 @@ class UIHandler {
 	midi: MIDI;
 
 	constructor() {
-		var _this = this;
 		this.midi = new MIDI();
+		this.load()
+		this.fillMidiOutputs()
+		this.fillMidiChannels()
+		this.fillMidiCommands()
+
+		this.fillColumn(this.list_0, "itemA", $('#column_h'), function (a) { return 20 - a; })
+		this.fillColumn(this.list_1, "itemB", $('#column_c'), function (b) { return b; }, 'b')
+		this.fill_dt(this.list_dt_0, "itemC", $('#row_up'), function (a) { return a; })
+		this.fill_dt(this.list_dt_1, "itemD", $('#row_down'), function (b) { return b; }, 'b')
+
+		this.setupEventListeners()
+		this.update()
+	}
+
+	initMIDI(): void {
 		this.midi.init(() => {
 			this.midiOutputs = this.midi.getOutputs();
-			this.load()
 			this.fillMidiOutputs()
-			this.fillMidiChannels()
-			this.fillMidiCommands()
-
-			this.fillColumn(this.list_0, "itemA", $('#column_h'), function (a) { return 20 - a; })
-			this.fillColumn(this.list_1, "itemB", $('#column_c'), function (b) { return b; }, 'b')
-			this.fill_dt(this.list_dt_0, "itemC", $('#row_up'), function (a) { return a; })
-			this.fill_dt(this.list_dt_1, "itemD", $('#row_down'), function (b) { return b; }, 'b')
-
-			this.setupEventListeners()
 			this.update()
+			this.resize()
 		});
-
 	}
 
 	setupEventListeners(): void {

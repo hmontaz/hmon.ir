@@ -142,6 +142,12 @@
     <Content Include="icons\resources\icons-daw\warning.png" />
     <Content Include="icons\resources\scripts\data-daw.js" />
     <Content Include="index.html" />
+    <Content Include="resources\scripts\lightbox.js" />
+    <Content Include="resources\stylesheets\lightbox.css" />
+    <Content Include="resources\stylesheets\donate.css" />
+    <Content Include="vstplugins\midimapper\index.html" />
+    <Content Include="vstplugins\midimapper\images\**\*.png" />
+    <Content Include="vstplugins\midimapper\downloads\**\*" />
     <Content Include="digitech\resources\images\led-off.svg" />
     <Content Include="digitech\resources\images\led-on.svg" />
     <Content Include="digitech\resources\scripts\bundle.js" />
@@ -163,24 +169,25 @@
     <Content Include="fretboard\resources\stylesheets\default.min.css">
       <DependentUpon>default.css</DependentUpon>
     </Content>
-    <Content Include="harmoniousmayhem\index.html" />
-    <Content Include="harmoniousmayhem\resources\images\icon.png" />
-    <Content Include="harmoniousmayhem\resources\images\logo_dark.svg" />
-    <Content Include="harmoniousmayhem\resources\images\artworks\perpetual_departures.jpg" />
-    <Content Include="harmoniousmayhem\resources\stylesheets\base\dark.css">
+    <Content Include="mymusic\harmoniousmayhem\index.html" />
+    <Content Include="mymusic\skeletoncrew\images\skeletoncrew-logo.png" />
+    <Content Include="mymusic\harmoniousmayhem\resources\images\icon.png" />
+    <Content Include="mymusic\harmoniousmayhem\resources\images\logo_dark.svg" />
+    <Content Include="mymusic\harmoniousmayhem\resources\images\artworks\perpetual_departures.jpg" />
+    <Content Include="mymusic\harmoniousmayhem\resources\stylesheets\base\dark.css">
       <DependentUpon>dark.less</DependentUpon>
     </Content>
-    <Content Include="harmoniousmayhem\resources\stylesheets\base\dark.min.css">
+    <Content Include="mymusic\harmoniousmayhem\resources\stylesheets\base\dark.min.css">
       <DependentUpon>dark.css</DependentUpon>
     </Content>
-    <Content Include="harmoniousmayhem\resources\stylesheets\base\default.css">
+    <Content Include="mymusic\harmoniousmayhem\resources\stylesheets\base\default.css">
       <DependentUpon>default.less</DependentUpon>
     </Content>
-    <Content Include="harmoniousmayhem\resources\stylesheets\base\default.min.css">
+    <Content Include="mymusic\harmoniousmayhem\resources\stylesheets\base\default.min.css">
       <DependentUpon>default.css</DependentUpon>
     </Content>
-    <Content Include="harmoniousmayhem\resources\stylesheets\theme_dark.css" />
-    <Content Include="harmoniousmayhem\resources\stylesheets\theme_dark.min.css">
+    <Content Include="mymusic\harmoniousmayhem\resources\stylesheets\theme_dark.css" />
+    <Content Include="mymusic\harmoniousmayhem\resources\stylesheets\theme_dark.min.css">
       <DependentUpon>theme_dark.css</DependentUpon>
     </Content>
     <Content Include="helix\preferences.html" />
@@ -308,11 +315,12 @@
     <Content Include="icons\resources\icons-blackfolder\xln audio.ico" />
     <Content Include="icons\resources\icons-blackfolder\yamaha.ico" />
     <Content Include="icons\index.html" />
+    <Content Include="icons\daw.html" />
+    <Content Include="icons\resources\scripts\page.js" />
     <Content Include="icons\resources\scripts\data-blackfolder.js" />
     <Content Include="icons\resources\scripts\handler.js" />
     <Content Include="icons\resources\stylesheets\theme_dark.css" />
     <Content Include="icons\resources\stylesheets\theme_default.css" />
-    <None Include="jest.config.js_" />
     <Content Include="metronome\metronome.html" />
     <Content Include="metronome\resources\audio\style-woodblock\click-hi.wav" />
     <Content Include="metronome\resources\audio\style-woodblock\click-low.wav" />
@@ -373,7 +381,7 @@
     <TypeScriptCompile Include="random_generator\resources\scripts\GuitarNote.ts" />
     <Content Include="resources\hm-glyphs\test.html" />
     <Content Include="resources\images\fretboard-preview.png" />
-    <Content Include="resources\images\harmonious_mayhem_small_white.svg" />
+    <Content Include="mymusic\harmoniousmayhem\resources\images\harmonious_mayhem_small_white.svg" />
     <Content Include="resources\images\icons\amazon-music.svg" />
     <Content Include="resources\images\icons\apple-music.svg" />
     <Content Include="resources\images\icons\github-black.svg" />
@@ -399,8 +407,8 @@
     <Content Include="modecraft\resources\css\less\theme_dark.less" />
     <Content Include="modecraft\resources\css\less\theme_default.less" />
     <None Include="bundleconfig.json" />
-    <Content Include="harmoniousmayhem\resources\stylesheets\base\default.less" />
-    <Content Include="harmoniousmayhem\resources\stylesheets\base\dark.less" />
+    <Content Include="mymusic\harmoniousmayhem\resources\stylesheets\base\default.less" />
+    <Content Include="mymusic\harmoniousmayhem\resources\stylesheets\base\dark.less" />
     <Content Include="digitech\resources\stylesheets\less\default.less" />
     <Content Include="package.json" />
     <None Include="random_generator\resources\stylesheets\theme-dark.less" />
@@ -937,8 +945,8 @@
     <Content Include="resources\images\digitech-whammy.png" />
     <Content Include="resources\images\donate.svg" />
     <Content Include="resources\images\helix-fx-finder.png" />
-    <Content Include="resources\images\naturium-album.jpg" />
-    <Content Include="resources\images\naturium-band.jpg" />
+    <Content Include="mymusic\naturium\images\naturium-album.jpg" />
+    <Content Include="mymusic\naturium\images\naturium-band.jpg" />
     <Content Include="resources\images\PayPal.svg" />
     <Content Include="resources\images\thumbnail-black folder.png" />
     <Content Include="resources\lib\hmlib.js" />

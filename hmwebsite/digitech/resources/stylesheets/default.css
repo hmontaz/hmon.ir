@@ -94,7 +94,8 @@ table td {
 /*------------*/
 img.led {
   cursor: pointer;
-  max-width: 16px;
+  width: 16px;
+  height: 16px;
 }
 .section-container {
   border: solid 2px black;
@@ -131,8 +132,51 @@ tiny {
   color: #fdd;
   background-color: #c01b15;
 }
+.main-controls {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  width: max-content;
+  margin: 0 auto;
+}
+.main-controls > .optionSet {
+  display: flex;
+}
+.main-controls > .optionSet > .optionContainer {
+  display: flex;
+  flex-direction: column;
+}
+.main-controls > .optionSet > .optionContainer > .option {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 0 2px;
+}
+#pnlOutput > .optionContainer,
+#pnlChannel > .optionContainer,
+#pnlCommand > .optionContainer {
+  display: block;
+}
+#pnlOutput > .optionContainer > .option,
+#pnlChannel > .optionContainer > .option,
+#pnlCommand > .optionContainer > .option {
+  box-sizing: border-box;
+  max-width: 100%;
+  height: 20px;
+  padding: 2px;
+  font-size: 11px;
+  line-height: 16px;
+  text-overflow: ellipsis;
+}
+@supports (-moz-appearance: none) {
+  .optionSet {
+    scrollbar-width: thin;
+  }
+}
 .digit {
   height: 37px;
+  aspect-ratio: 25.4 / 32.543751;
 }
 .two-digit {
   padding: 0px 7px 0px 7px;
@@ -147,7 +191,8 @@ tiny {
 /*https://css-tricks.com/custom-scrollbars-in-webkit/*/
 ::-webkit-scrollbar {
   /* 1 */
-  width: 10px;
+  width: 5px;
+  height: 5px;
 }
 ::-webkit-scrollbar-button {
   /* 2 */
@@ -168,7 +213,6 @@ tiny {
   background-color: #a22;
   border: solid 1px black;
   border-radius: 5px;
-  width: 8px;
   margin: 0px;
 }
 ::-webkit-scrollbar-corner {

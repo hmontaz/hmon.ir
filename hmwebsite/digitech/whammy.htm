@@ -1,4 +1,4 @@
-﻿<html>
+﻿<html lang="en">
 <head>
 	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-159979228-2"></script>
 	<script>
@@ -8,8 +8,8 @@
 
 		gtag('config', 'UA-159979228-2');
 	</script>
-	<title>Whammy V & DT</title>
-	<meta charset="Unicode">
+	<title>Whammy MIDI Assistant | Program Change Finder</title>
+	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no" />
 	<meta http-equiv="X-UA-Compatible" content="IE=9" />
 	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.js"></script>
@@ -20,23 +20,29 @@
 	<!-- iOS Safari -->
 	<meta name="apple-mobile-web-app-status-bar-style" content="#202e3b">
 
-	<meta name="description" content="Find MIDI,PC Commands for Digitech Whammy V,IV and DT" />
+	<meta name="description" content="Find MIDI program change numbers for DigiTech Whammy V and DT settings and send commands to a MIDI output." />
 	<meta name="robots" content="index, follow" />
 	<meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
 	<meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
 	<meta name="keywords" content="Digitech Whammy,Whammy,Find MIDI,MIDI,Program Change,PC,Whammy DT,Line 6 Helix" />
 	<meta property="og:locale" content="en_US" />
-	<meta property="og:type" content="article" />
+	<link rel="canonical" href="https://hmon.ir/digitech/whammy.htm" />
+	<meta property="og:type" content="website" />
 	<meta property="og:site_name" content="hmon.ir" />
-	<meta property="og:title" content="Whammy MIDI Assistant|PC Finder" />
-	<meta property="og:url" content="http://hmon.ir/digitech/whammy.htm" />
-	<meta property="article:publisher" content="https://instagram.com/hmontaz/" />
-	<meta property="article:author" content="https://instagram.com/hmontaz/" />
+	<meta property="og:title" content="Whammy MIDI Assistant | Program Change Finder" />
+	<meta property="og:description" content="Find MIDI program change numbers for DigiTech Whammy V and DT settings and send commands to a MIDI output." />
+	<meta property="og:url" content="https://hmon.ir/digitech/whammy.htm" />
+	<meta property="og:image" content="https://hmon.ir/resources/images/digitech-whammy.png" />
+	<meta property="og:image:alt" content="Whammy MIDI Assistant controls" />
+	<meta name="twitter:card" content="summary" />
+	<meta name="twitter:title" content="Whammy MIDI Assistant | Program Change Finder" />
+	<meta name="twitter:description" content="Find MIDI program change numbers for DigiTech Whammy V and DT settings and send commands to a MIDI output." />
+	<meta name="twitter:image" content="https://hmon.ir/resources/images/digitech-whammy.png" />
 	<!--<script src="./resources/scripts/midi.js?version=2" type="text/javascript"></script>-->
 	<!--<script src="resources/scripts/MIDIHelper.js"></script>-->
 	<!--<script src="./resources/scripts/UIHandler.js?version=2" type="text/javascript"></script>-->
-	<script src="resources/scripts/bundle.js"></script>
-	<link href="resources/stylesheets/default.css?version=2" rel="stylesheet" />
+	<script src="resources/scripts/bundle.js?version=3"></script>
+	<link href="resources/stylesheets/default.css?version=5" rel="stylesheet" />
 </head>
 <body style="overflow:hidden;">
 	<div style="text-align: center;">
@@ -84,7 +90,7 @@
 					<div style="height:13px"></div>
 				</section>
 			</div>
-			<div>
+			<div class="main-controls">
 				<section id="pnlBase" class="optionSet section-container" title="PC Offset">
 					<div class="optionContainer" style="width:30px;">
 						<div id="btnBase_0" class="option pc-offset-option">0</div>
@@ -162,7 +168,7 @@
 					</td>
 				</tr>
 			</table>
-			<div><img style="width:253px;" src='resources/images/whammy.svg' /></div>
+			<div><img style="width:253px;aspect-ratio:262.99582 / 67.20417;" src='resources/images/whammy.svg' /></div>
 			<div class='page-info' style="font-size:10px;color:#fdd;">
 				by <a href="https://www.hmon.ir" style="color:white;">Hossein Montazeri</a>
 			</div>
@@ -170,35 +176,27 @@
 	</div>
 	<script>
 		var handler = null;
+		var divMain = $('#divMain');
 
 		$(document).ready(function () {
 			handler = new UIHandler();
-			//setTimeout(function () { $(window).resize(); }, 500);
-			//setTimeout(function () { $(window).resize(); }, 1000);
-			//setTimeout(function () { $(window).resize(); }, 2000);
+			$(window).resize();
+			handler.initMIDI();
 		});
-		var divMain = $('#divMain');
 		$(window).on('load', function (e) {
-			//console.log('loaded')
 			$(window).resize();
 		});
 		$(window).resize(function (e) {
-			//divMain
-
 			var w = $(window).width();
 			var h = $(window).height();
 
 			var zoomFactor_w = w / divMain.width();
 			var zoomFactor_h = h / (divMain.height() + 24);
-			//console.log(`${zoomFactor_w} ${zoomFactor_h}`)
 			var zoomFactor = Math.floor(Math.min(zoomFactor_w, zoomFactor_h) * 10) / 10;
 			divMain.css({
-				//'border': 'solid 1px black',
 				'zoom': zoomFactor
 			});
-			handler.resize();
-			//console.log(zoomFactor)
-			//console.log(`w: ${w} h: ${h} ${zoomFactor}`)
+			if (handler) handler.resize();
 		});
 
 	</script>

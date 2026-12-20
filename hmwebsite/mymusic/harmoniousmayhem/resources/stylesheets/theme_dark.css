@@ -1,7 +1,7 @@
 @font-face {
 	font-family: 'hm-glyphs';
-	src: url('../../../resources/hm-glyphs/fonts/hm-glyphs.eot?qvsz2h');
-	src: url('../../../resources/hm-glyphs/fonts/hm-glyphs.eot?qvsz2h#iefix') format('embedded-opentype'), url('../../../resources/hm-glyphs/fonts/hm-glyphs.ttf?qvsz2h') format('truetype'), url('../../../resources/hm-glyphs/fonts/hm-glyphs.woff?qvsz2h') format('woff'), url('../../../resources/hm-glyphs/fonts/hm-glyphs.svg?qvsz2h#hm-glyphs') format('svg');
+	src: url('../../../../resources/hm-glyphs/fonts/hm-glyphs.eot?qvsz2h');
+	src: url('../../../../resources/hm-glyphs/fonts/hm-glyphs.eot?qvsz2h#iefix') format('embedded-opentype'), url('../../../../resources/hm-glyphs/fonts/hm-glyphs.ttf?qvsz2h') format('truetype'), url('../../../../resources/hm-glyphs/fonts/hm-glyphs.woff?qvsz2h') format('woff'), url('../../../../resources/hm-glyphs/fonts/hm-glyphs.svg?qvsz2h#hm-glyphs') format('svg');
 	font-weight: normal;
 	font-style: normal;
 	font-display: block;

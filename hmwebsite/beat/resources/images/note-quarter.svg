@@ -71,19 +71,19 @@
        inkscape:color="rgb(0,134,229)" />
   </sodipodi:namedview>
   <path
-     style="fill:#e6e6e6;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0.199999;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+     style="fill:#e85a1c;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0.199999;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
      d="m 285.31561,487.76389 c 34.7734,-18.63649 53.30207,-52.37299 41.90433,-77.75191 -12.15754,-27.07087 -53.93418,-34.71073 -93.25138,-17.05339 -39.31709,17.65745 -61.35972,53.95866 -49.20217,81.02943 12.15764,27.07087 53.93418,34.71073 93.25138,17.05339 2.45729,-1.10357 4.9795,-2.0351 7.29784,-3.27752 z"
      id="path1" />
   <g
      id="path2"
      transform="matrix(10.24,0,0,10.24,118.63689,42.195419)"
-     style="stroke-width:0.0976562;fill:#e6e6e6;fill-opacity:1">
+     style="stroke-width:0.0976562;fill:#e85a1c;fill-opacity:1">
     <path
-       style="color:#000000;fill:#e6e6e6;stroke-width:0.0976562;-inkscape-stroke:none;fill-opacity:1"
+       style="color:#000000;fill:#e85a1c;stroke-width:0.0976562;-inkscape-stroke:none;fill-opacity:1"
        d="M 19.947266,3.8964844 V 37.482422 Z"
        id="path3" />
     <path
-       style="color:#000000;fill:#e6e6e6;fill-opacity:1;stroke-width:0.0976562;-inkscape-stroke:none"
+       style="color:#000000;fill:#e85a1c;fill-opacity:1;stroke-width:0.0976562;-inkscape-stroke:none"
        d="m 19.197266,3.8871661 0,30.5677409 0.75,3.027515 h 0.75 l 0,-33.5952559 z"
        id="path4"
        sodipodi:nodetypes="cccccc" />

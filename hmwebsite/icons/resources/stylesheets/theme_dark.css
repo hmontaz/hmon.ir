@@ -8,6 +8,77 @@
 	background-color: #111;
 }
 
+.icons-page.card {
+	box-sizing: border-box;
+	display: block;
+	width: auto;
+	max-width: 1100px;
+	height: auto;
+	margin: 16px auto;
+	padding: 24px;
+	overflow: visible;
+}
+
+.icons-page h1 {
+	margin-top: 12px;
+}
+
+.icons-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.icons-page p {
+	margin-top: 12px;
+}
+
+.icons-page #content {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+	gap: 8px;
+	margin-top: 20px;
+}
+
+.icons-page .icon-thumbnail {
+	min-width: 0;
+	margin: 0;
+	padding: 8px;
+	border-color: #293b53;
+	border-radius: 10px;
+	background-color: #111d2e;
+	color: #b9c7d9;
+	overflow-wrap: anywhere;
+}
+
+.icons-page .icon-thumbnail:hover {
+	border-color: #4779a8;
+	background-color: #1a304a;
+}
+
+.icons-page .img-container {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 128px;
+	margin: 0;
+}
+
+.icons-page .img-container img {
+	max-width: 100%;
+	max-height: 100%;
+	object-fit: contain;
+}
+
+@media (max-width: 1132px) {
+	.icons-page.card {
+		margin: 12px;
+	}
+}
+
 a {
 	color: #aaa;
 }

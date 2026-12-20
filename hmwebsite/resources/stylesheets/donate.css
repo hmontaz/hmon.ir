@@ -1,0 +1,23 @@
+a.donate-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 8px 16px;
+	border: 1px solid #5b86ac;
+	border-radius: 999px;
+	background: #214463;
+	color: #f0f7ff;
+	font: 600 14px 'Segoe UI', Arial, sans-serif;
+	line-height: 1.4;
+	text-decoration: none;
+}
+
+a.donate-button:hover {
+	background: #315d82;
+	color: #fff;
+}
+
+a.donate-button:focus-visible {
+	outline: 2px solid #8bc7f5;
+	outline-offset: 3px;
+}

@@ -64,12 +64,12 @@
 	},
 	//Harmonious Mayhem
 	{
-		"outputFile": "harmoniousmayhem/resources/stylesheets/base/dark.css",
-		"inputFile": "harmoniousmayhem/resources/stylesheets/base/dark.less"
+		"outputFile": "mymusic/harmoniousmayhem/resources/stylesheets/base/dark.css",
+		"inputFile": "mymusic/harmoniousmayhem/resources/stylesheets/base/dark.less"
 	},
 	{
-		"outputFile": "harmoniousmayhem/resources/stylesheets/base/default.css",
-		"inputFile": "harmoniousmayhem/resources/stylesheets/base/default.less"
+		"outputFile": "mymusic/harmoniousmayhem/resources/stylesheets/base/default.css",
+		"inputFile": "mymusic/harmoniousmayhem/resources/stylesheets/base/default.less"
 	},
 	//digitech
 	{
