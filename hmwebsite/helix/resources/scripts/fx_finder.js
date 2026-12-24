@@ -312,18 +312,20 @@ var FxFinder = {
 			<td style="width:1500px;" class="box">
 				<div class="title">{{title}}</div>
 				<div class="description">{{description}}</div>
-				<div class="version">Since v{{version}}</div>
 			</td>
 		</tr>
 		<tr>
-			<td class="box" colspan='2'>
+			<td class="box path-box" colspan='2'>
 				<table class="noborder" style="width:100%;">
 					<tr>
 						<td class="path" style="color:{{color}};">
 							{{path}}
 						</td>
-						<td style="width:20px;">
-							<img src='{{addish_icon}}' class="small-icon" />
+						<td class="path-meta">
+							<span class="path-meta-content">
+								{{#isLegacy}}<img src='{{addish_icon}}' class="small-icon" />{{/isLegacy}}
+								<span class="version">v{{version}}</span>
+							</span>
 						</td>
 					</tr>
 				</table>
@@ -341,8 +343,9 @@ var FxFinder = {
 			description: item.description,
 			version: item.version,
 			path: item.path,
+			isLegacy: item.isLegacy,
 			color: (categ && categ.color) ? categ.color : 'default',
-			addish_icon: item.isLegacy ? './resources/images/legacy.svg' : './resources/images/blank.svg',
+			addish_icon: './resources/images/legacy.svg',
 		};
 		return $(Mustache.render(template, o));
 	},
