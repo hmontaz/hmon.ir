@@ -22,6 +22,34 @@
 
         main {
             width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 16px;
+        }
+
+        .song:not([hidden]) {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+        }
+
+        .song-selector {
+            position: relative;
+            align-self: flex-start;
+            max-width: 100%;
+        }
+
+        .song-selector::after {
+            content: "";
+            position: absolute;
+            right: 4px;
+            top: 50%;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 6px solid currentColor;
+            transform: translateY(-30%);
+            pointer-events: none;
         }
 
         .song-header {
@@ -32,8 +60,39 @@
         }
 
         .song-title {
+            appearance: none;
+            max-width: 100%;
             margin: 0;
+            padding: 2px 24px 2px 0;
+            border: 0;
+            background: transparent;
+            color: inherit;
+            font: inherit;
             font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .song-title option {
+            background: #252a33;
+            color: #f4f6f8;
+        }
+
+        :is(.song-title, .transport-button, .mixer-channel button, .mixer-volume, .mixer-pan):focus-visible {
+            outline: 2px solid #8fcfff;
+            outline-offset: 3px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
         }
 
         .song-artist {
@@ -62,15 +121,293 @@
 
         .section-label {
             pointer-events: none;
+            overflow: visible;
+        }
+
+        .section-label-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
             font-size: 12px;
             font-weight: 700;
-            text-anchor: middle;
+            line-height: 1.15;
+            text-align: center;
+            word-break: keep-all;
+        }
+
+        .section-label-content span {
+            width: 100%;
+            min-width: 0;
+        }
+
+        .song-svg {
+            overflow: visible;
+        }
+
+        [data-song-section][role="button"] {
+            cursor: pointer;
+        }
+
+        [data-song-section][role="button"]:focus-visible {
+            outline: 2px solid #8fcfff;
+            outline-offset: 3px;
+        }
+
+        .song-bar.current-bar {
+            stroke: #ff2020;
+            stroke-width: 1.5;
         }
 
         .tempo {
             font-size: 14px;
-            margin-top: 4px;
+            margin: 4px 0 8px;
             opacity: 0.7;
+        }
+
+        .audio-player {
+            margin-top: auto;
+            padding: 12px 16px;
+            border: 1px solid #414a59;
+            border-radius: 6px;
+            background: linear-gradient(#303844, #222832);
+            box-shadow: inset 0 1px #505b6b, 0 2px 6px #0005;
+        }
+
+        .transport-heading {
+            color: #aeb9c8;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .audio-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .transport-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 48px;
+            min-height: 38px;
+            padding: 6px 12px;
+            border: 1px solid #586474;
+            border-radius: 4px;
+            background: linear-gradient(#4b5665, #343d49);
+            box-shadow: inset 0 1px #ffffff26, 0 2px 2px #0006;
+            color: #f4f6f8;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .transport-button:not(:disabled):hover {
+            background: linear-gradient(#5b6878, #414c5a);
+        }
+
+        .transport-button:disabled {
+            opacity: 0.5;
+            cursor: default;
+        }
+
+        .transport-button img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .mixer {
+            display: flex;
+            overflow-x: auto;
+            width: calc(100% + 32px);
+            margin: 16px -16px;
+            border-top: 1px solid #46515f;
+            border-bottom: 1px solid #46515f;
+            background: #252d37;
+        }
+
+        .mixer-channel {
+            display: flex;
+            flex: 0 0 auto;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            min-width: 78px;
+            padding: 10px 12px;
+            border-right: 1px solid #46515f;
+        }
+
+        .mixer-name {
+            color: #d7dfe9;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .mixer-icon {
+            width: 26px;
+            height: 26px;
+            color: #b7c8da;
+        }
+
+        .mixer-controls {
+            display: flex;
+            align-items: flex-start;
+            gap: 5px;
+        }
+
+        .meter-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding-top: 4px;
+        }
+
+        .meter-bars {
+            display: flex;
+            width: 14px;
+            height: 132px;
+            gap: 2px;
+            background: #000;
+        }
+
+        .level-meter {
+            position: relative;
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .meter-fill {
+            --level: 0%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, #3cc881 0%, #3cc881 65%, #e8c950 85%, #ec6661 100%);
+            clip-path: inset(calc(100% - var(--level)) 0 0);
+        }
+
+        .meter-peak {
+            position: absolute;
+            right: 0;
+            bottom: clamp(0px, var(--peak, 0%), calc(100% - 2px));
+            left: 0;
+            height: 2px;
+            background: #fff;
+        }
+
+        .meter-readout {
+            width: 7ch;
+            min-height: 22px;
+            white-space: pre;
+            color: #c1ccda;
+            font-family: ui-monospace, Consolas, monospace;
+            font-size: 9px;
+            line-height: 11px;
+            font-variant-numeric: tabular-nums;
+            text-align: center;
+        }
+
+        .meter-unit {
+            color: #aab6c4;
+            font-size: 8px;
+        }
+
+        .pan-control {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            color: #c1ccda;
+            font-size: 10px;
+        }
+
+        .mixer-pan {
+            width: 74px;
+            margin: 0;
+            accent-color: #9db8d0;
+            cursor: pointer;
+        }
+
+        .pan-value {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .mixer-volume {
+            appearance: none;
+            writing-mode: vertical-lr;
+            direction: rtl;
+            width: 32px;
+            height: 132px;
+            margin: 4px 0;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .mixer-volume::-webkit-slider-runnable-track {
+            width: 6px;
+            height: 100%;
+            border: 1px solid #151a20;
+            border-radius: 3px;
+            background: #11161c;
+            box-shadow: 0 0 0 1px #657080;
+        }
+
+        .mixer-volume::-webkit-slider-thumb {
+            appearance: none;
+            width: 26px;
+            height: 14px;
+            margin-left: -10px;
+            border: 1px solid #161b21;
+            border-radius: 3px;
+            background: linear-gradient(#dbe3eb, #8996a5 45%, #e1e7ed 50%, #8996a5 55%, #5e6b79);
+            box-shadow: 0 2px 3px #0008;
+        }
+
+        .mixer-volume::-moz-range-track {
+            width: 6px;
+            height: 100%;
+            border: 1px solid #151a20;
+            border-radius: 3px;
+            background: #11161c;
+            box-shadow: 0 0 0 1px #657080;
+        }
+
+        .mixer-volume::-moz-range-thumb {
+            width: 26px;
+            height: 14px;
+            border: 1px solid #161b21;
+            border-radius: 3px;
+            background: linear-gradient(#dbe3eb, #8996a5 45%, #e1e7ed 50%, #8996a5 55%, #5e6b79);
+            box-shadow: 0 2px 3px #0008;
+        }
+
+        .mixer-channel button {
+            min-width: 32px;
+            min-height: 26px;
+            border: 1px solid #17202a;
+            border-radius: 3px;
+            background: #455160;
+            color: #e7edf4;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .mixer-channel button[aria-pressed="true"] {
+            background: #e0b84c;
+            color: #171717;
+        }
+
+        .audio-error {
+            color: #ffd0d0;
+            font-size: 14px;
         }
     </style>
 </head>

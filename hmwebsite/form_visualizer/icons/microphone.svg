@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#b9cde2" stroke-width="0.94" stroke-linecap="round" stroke-linejoin="round">
+  <circle id="grille" cx="15.176" cy="7.353" r="4.059"/>
+  <path id="band" d="M11.882 4.824 Q14.235 8.412 18.706 9.706"/>
+  <path id="handle" d="M11.353 8.706 L5 17.882 C4 19.412 6.118 20.941 7.294 19.588 L14.471 11.353"/>
+  <path id="collar" d="M5.941 16.529 L8.294 18.353"/>
+</svg>
