@@ -271,3 +271,40 @@ test('highlight follows the audio clock across partial bars and compact repeats'
 	highlighter.stop()
 	assert.equal(nextFrame, null)
 })
+
+test('highlight keeps the active measure inside an overflowing structure', async () => {
+	const { BarHighlighter } = await loadModule('BarHighlighter.js')
+	const previousRequest = global.requestAnimationFrame
+	const previousCancel = global.cancelAnimationFrame
+	try {
+		let nextFrame
+		global.requestAnimationFrame = callback => { nextFrame = callback; return 1 }
+		global.cancelAnimationFrame = () => { nextFrame = null }
+		const classes = new Set()
+		const bar = {
+			dataset: { beats: '4' },
+			classList: { add: value => classes.add(value), remove: value => classes.delete(value) },
+			getBoundingClientRect: () => ({ left: 418, right: 430 })
+		}
+		const scrolls = []
+		const scroller = {
+			clientWidth: 320,
+			scrollLeft: 40,
+			getBoundingClientRect: () => ({ left: 100, right: 420 }),
+			scrollBy: options => scrolls.push(options)
+		}
+		const group = { dataset: { barRepeat: '1' }, querySelectorAll: () => [bar], closest: () => null }
+		const element = {
+			querySelector: selector => selector === '.scroll-container' ? scroller : null,
+			querySelectorAll: () => [group]
+		}
+		const highlighter = new BarHighlighter(element, 120)
+		highlighter.start({ currentTime: 1 }, 1)
+		assert.ok(classes.has('current-bar'))
+		assert.deepEqual(scrolls, [{ left: 22, behavior: 'smooth' }])
+		highlighter.stop()
+	} finally {
+		global.requestAnimationFrame = previousRequest
+		global.cancelAnimationFrame = previousCancel
+	}
+})
