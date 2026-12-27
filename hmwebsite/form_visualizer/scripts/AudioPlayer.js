@@ -42,6 +42,10 @@ export class AudioPlayer {
             };
             const updatePan = () => {
                 channel.pan = Number(pan.value);
+                if (Math.abs(channel.pan) < 0.08) {
+                    channel.pan = 0;
+                    pan.value = "0";
+                }
                 const amount = Math.round(Math.abs(channel.pan) * 100);
                 const label = amount === 0 ? "Center" : `${amount}% ${channel.pan < 0 ? "left" : "right"}`;
                 panValue.textContent = amount === 0 ? "C" : `${amount}${channel.pan < 0 ? "L" : "R"}`;

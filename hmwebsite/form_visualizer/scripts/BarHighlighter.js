@@ -3,6 +3,7 @@ export class BarHighlighter {
         this.tempo = Number(tempo);
         this.sequence = [];
         this.sectionStarts = new Map();
+        this.scroller = element.querySelector?.(".scroll-container") || null;
         this.frame = null;
         this.current = null;
         let beat = 0;
@@ -32,10 +33,31 @@ export class BarHighlighter {
                 this.current?.classList.remove("current-bar");
                 bar?.classList.add("current-bar");
                 this.current = bar;
+                this.followBar(bar);
             }
             this.frame = requestAnimationFrame(update);
         };
         update();
+    }
+
+    followBar(bar) {
+        if (!bar || !this.scroller?.clientWidth) return;
+        const barBounds = bar.getBoundingClientRect?.();
+        const scrollerBounds = this.scroller.getBoundingClientRect?.();
+        if (!barBounds || !scrollerBounds) return;
+        const padding = 50;
+        let offset = 0;
+        if (barBounds.left < scrollerBounds.left + padding) {
+            offset = barBounds.left - scrollerBounds.left - padding;
+        } else if (barBounds.right > scrollerBounds.right - padding) {
+            offset = barBounds.right - scrollerBounds.right + padding;
+        }
+        if (!offset) return;
+        if (typeof this.scroller.scrollBy === "function") {
+            this.scroller.scrollBy({ left: offset, behavior: "smooth" });
+        } else {
+            this.scroller.scrollLeft += offset;
+        }
     }
 
     stop() {

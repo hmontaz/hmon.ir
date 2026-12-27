@@ -115,8 +115,10 @@ export class Song {
               </div>
               <div class="pan-control">
                 <span class="pan-label">Pan</span>
-                <input class="mixer-pan" type="range" min="-1" max="1" step="0.01" value="0"
-                       aria-label="${escapeHtml(track.name)} pan" aria-valuetext="Center">
+                <span class="pan-slider">
+                  <input class="mixer-pan" type="range" min="-1" max="1" step="0.01" value="0"
+                         aria-label="${escapeHtml(track.name)} pan" aria-valuetext="Center">
+                </span>
                 <span class="pan-value" aria-hidden="true">C</span>
               </div>
               <button type="button" class="mixer-solo" aria-pressed="false" aria-label="Solo ${escapeHtml(track.name)}">S</button>

@@ -400,6 +400,23 @@ test('pan changes apply before and during playback and survive stop', async t =>
 	assert.equal(controls['.mixer-pan']['aria-valuetext'], 'Center')
 })
 
+test('pan control snaps near the center notch', async t => {
+	const { AudioPlayer } = await playerModule
+	const { element, tracks, channels, panners } = setup(t)
+	const player = new AudioPlayer(element, tracks, new URL('http://localhost/songs.json'))
+	const controls = channels[0].controls
+	const pan = controls['.mixer-pan']
+	pan.value = '0.04'
+	pan.input()
+	assert.equal(pan.value, '0')
+	assert.equal(controls['.pan-value'].textContent, 'C')
+	await player.play()
+	assert.equal(panners[0].pan.value, 0)
+	pan.value = '-0.05'
+	pan.input()
+	assert.equal(player.channels[0].pan, -0.05)
+})
+
 test('unsupported multichannel audio reports an error without starting playback', async t => {
 	const { AudioPlayer } = await playerModule
 	const { element, tracks, error, sources } = setup(t, undefined, [3, 2])
