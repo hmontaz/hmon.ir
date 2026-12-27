@@ -13,6 +13,11 @@
         "songGap": 28
     },
     "colors": {
+        "transparent": {
+            "fillColor": "transparent",
+            "strokeColor": "none",
+            "measureBoxFillColor": "#000000"
+        },
         "gray": {
             "fillColor": "#75828e",
             "strokeColor": "#8999a8"
@@ -26,8 +31,12 @@
             "strokeColor": "#3ea1dc"
         },
         "orange": {
-            "fillColor": "#b59536",
-            "strokeColor": "#d9b03a"
+            "fillColor": "#bd6a3a",
+            "strokeColor": "#fa945a"
+        },
+        "darkOrange": {
+            "fillColor": "#d35400",
+            "strokeColor": "#e67e22"
         },
         "magenta": {
             "fillColor": "#814ab9",
@@ -37,6 +46,10 @@
             "textColor": "hsl(50, 100%, 20%)",
             "fillColor": "#f4d03f",
             "strokeColor": "#f7dc6f"
+        },
+        "darkYellow": {
+            "fillColor": "#b59536",
+            "strokeColor": "#d9b03a"
         },
         "red": {
             "fillColor": "#e74c3c",
@@ -57,6 +70,14 @@
         "pink": {
             "fillColor": "#bd3a9d",
             "strokeColor": "#db37b2"
+        },
+        "cyan": {
+            "fillColor": "#00bcd4",
+            "strokeColor": "#26c6da"
+        },
+        "seafoamGreen": {
+            "fillColor": "#40B689",
+            "strokeColor": "#b2f2bb"
         }
     }
 }

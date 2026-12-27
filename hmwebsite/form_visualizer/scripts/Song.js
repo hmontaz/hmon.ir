@@ -1,6 +1,7 @@
 import { SectionDto } from "./SectionDto.js";
 import { Section } from "./Section.js";
 import { escapeHtml } from "./html.js";
+import { trackIcon } from "./TrackIcons.js";
 
 export class Song {
     constructor(song, theme) {
@@ -57,17 +58,28 @@ export class Song {
     render() {
         const { song, theme } = this;
         const layout = theme.layout || {};
+        const beatsPerBar = song.beatsPerBar == null ? 4 : Number(song.beatsPerBar);
+        if (!Number.isFinite(beatsPerBar) || beatsPerBar <= 0) {
+            throw new Error(`Invalid beatsPerBar for ${song.title}`);
+        }
         const sections = this.normalizedSections(song.structure || []);
         const sectionGap = Number(layout.sectionGap ?? 1);
+        const validTempo = Number.isFinite(Number(song.tempo)) && Number(song.tempo) > 0;
+        const canPlaySections = validTempo && song.audio?.length;
         const svgElements = [];
         let totalWidth = 0;
 
         sections.forEach((item) => {
             if (!Number.isFinite(item.length) || item.length <= 0) return;
 
-            const section = new Section(item, theme, totalWidth);
+            const section = new Section(item, theme, totalWidth, beatsPerBar);
             const rendered = section.render();
+            const action = canPlaySections
+                ? ` role="button" tabindex="0" aria-label="Play from ${escapeHtml(item.label || item.name)}"`
+                : "";
+            svgElements.push(`<g data-song-section${action}>`);
             rendered.svgElements.forEach((element) => svgElements.push(element));
+            svgElements.push("</g>");
             totalWidth += rendered.sectionWidth + sectionGap;
         });
 
@@ -79,22 +91,65 @@ export class Song {
             + Number(layout.barGap ?? 1) + Number(layout.barHeight ?? 4);
         const artist = song.artist ? `<span class="song-artist">${escapeHtml(song.artist)}</span>` : "";
         const tempo = song.tempo ? `<div class="tempo">${escapeHtml(song.tempo)} BPM</div>` : "";
+        const audio = (song.audio || []).map((track, index) => `
+            <div class="mixer-channel" data-audio-channel="${index}" role="group" aria-label="${escapeHtml(track.name)}">
+              <div class="mixer-controls">
+                <input class="mixer-volume" type="range" min="0" max="100" step="0.1"
+                       aria-label="${escapeHtml(track.name)} volume" aria-valuetext="0.0 dB">
+                <div class="meter-column">
+                  <div class="meter-bars">
+                    <div class="level-meter" role="meter" aria-label="${escapeHtml(track.name)} left level (dBFS)"
+                         aria-valuemin="-60" aria-valuemax="0" aria-valuenow="-60" aria-valuetext="silence">
+                      <div class="meter-fill"></div>
+                      <div class="meter-peak" hidden></div>
+                    </div>
+                    <div class="level-meter" role="meter" aria-label="${escapeHtml(track.name)} right level (dBFS)"
+                         aria-valuemin="-60" aria-valuemax="0" aria-valuenow="-60" aria-valuetext="silence">
+                      <div class="meter-fill"></div>
+                      <div class="meter-peak" hidden></div>
+                    </div>
+                  </div>
+                  <span class="meter-readout" aria-hidden="true">L -inf&#10;R -inf</span>
+                  <span class="meter-unit" aria-hidden="true">dBFS</span>
+                </div>
+              </div>
+              <div class="pan-control">
+                <span class="pan-label">Pan</span>
+                <input class="mixer-pan" type="range" min="-1" max="1" step="0.01" value="0"
+                       aria-label="${escapeHtml(track.name)} pan" aria-valuetext="Center">
+                <span class="pan-value" aria-hidden="true">C</span>
+              </div>
+              <button type="button" class="mixer-solo" aria-pressed="false" aria-label="Solo ${escapeHtml(track.name)}">S</button>
+              <button type="button" class="mixer-mute" aria-pressed="false" aria-label="Mute ${escapeHtml(track.name)}">M</button>
+              ${trackIcon(track)}
+              <span class="mixer-name">${escapeHtml(track.name)}</span>
+            </div>`).join("");
 
         return `
         <article class="song" style="margin-bottom: ${layout.songGap ?? 24}px">
           <header class="song-header">
-            <h2 class="song-title">${escapeHtml(song.title)}</h2>
             ${artist}            
           </header>  
-          ${tempo}        
+          ${tempo}
           <div class="scroll-container">
             <div class="visualization">
               <svg class="song-svg" width="${totalWidth}" height="${svgHeight}" viewBox="0 0 ${totalWidth} ${svgHeight}"
-                   role="img" aria-label="${escapeHtml(song.title)} song form">
+                   role="${canPlaySections ? "group" : "img"}" aria-label="${escapeHtml(song.title)} song form">
                 ${svgElements.join("")}
               </svg>
             </div>
           </div>
+          ${audio ? `<div class="mixer" aria-label="Track mixer">${audio}</div>` : ""}
+          ${audio ? `
+          <div class="audio-player" role="group" aria-label="${escapeHtml(song.title)} backing tracks">
+            <div class="transport-heading">Transport</div>
+            <div class="audio-controls">              
+              <button type="button" class="transport-button transport-stop" data-audio-stop aria-label="Stop" title="Stop" disabled><img src="${new URL("../icons/stop.svg", import.meta.url).href}" alt=""></button>
+              <button type="button" class="transport-button transport-play" data-audio-play aria-label="Play" title="Play"><img src="${new URL("../icons/play.svg", import.meta.url).href}" alt=""></button>
+              <span class="audio-error" role="status"></span>
+            </div>
+            ${validTempo ? "" : `<div class="audio-error">Bar highlighting requires a positive tempo.</div>`}
+          </div>` : ""}
         </article>`;
     }
 }

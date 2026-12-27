@@ -6,6 +6,13 @@
             "tempo": 103,
             "structure": [
                 {
+                    "label": "",
+                    "section": "Count In",
+                    "length": 1,
+                    "unit": "bars",
+                    "color": "transparent"
+                },
+                {
                     "label": "PU",
                     "section": "Pickup",
                     "length": 1,
@@ -57,13 +64,38 @@
                 {
                     "section": "Turnaround"
                 }
+            ],
+            "audio": [
+                {
+                    "name": "Click",
+                    "url": "song_assets/gibraltar/click.mp3"
+                },
+                {
+                    "name": "Drums",
+                    "url": "song_assets/gibraltar/drums.mp3"
+                },
+                {
+                    "name": "Bass",
+                    "url": "song_assets/gibraltar/bass.mp3"
+                },
+                {
+                    "name": "Guitar",
+                    "url": "song_assets/gibraltar/guitar.mp3"
+                }
             ]
         },
         {
             "title": "02SK Bowl of Foe",
             "artist": "Skeleton Crew",
-            "tempo": 85,
+            "tempo": 92,
             "structure": [
+                {
+                    "label": "",
+                    "section": "Count In",
+                    "length": 1,
+                    "unit": "bars",
+                    "color": "transparent"
+                },
                 {
                     "section": "Intro",
                     "length": 2,
@@ -130,31 +162,215 @@
                     "unit": "bars",
                     "color": "yellow"
                 }
+            ],
+            "audio": [
+                {
+                    "name": "Click",
+                    "url": "song_assets/bowl of foe/click.mp3"
+                },
+                {
+                    "name": "Drums",
+                    "url": "song_assets/bowl of foe/drums.mp3"
+                },
+                {
+                    "name": "Bass",
+                    "url": "song_assets/bowl of foe/bass.mp3"
+                },
+                {
+                    "name": "Guitar",
+                    "url": "song_assets/bowl of foe/guitar.mp3"
+                }
             ]
         },
         {
             "title": "03SK Square Lights",
             "artist": "Skeleton Crew",
-            "tempo": 100,
+            "tempo": 132,
             "structure": [
                 {
+                    "label": "",
+                    "section": "Count In",
+                    "length": 1,
+                    "unit": "bars",
+                    "color": "transparent"
+                },
+                {
                     "section": "Intro",
+                    "length": 8,
+                    "repeat": 3,
+                    "unit": "bars",
+                    "color": "yellow"
+                },
+                {
+                    "section": "Bass Riff",
                     "length": 4,
                     "unit": "bars",
-                    "color": "gray"
+                    "color": "cyan"
+                },
+                {
+                    "section": "Verse",
+                    "length": 8,
+                    "repeat": 2,
+                    "unit": "bars",
+                    "color": "blue"
+                },
+                {
+                    "section": "Yang",
+                    "length": 8,
+                    "repeat": 1,
+                    "unit": "bars",
+                    "dontRepeat": true,
+                    "color": "green"
+                },
+                {
+                    "section": "Yin",
+                    "length": 8,
+                    "repeat": 4,
+                    "unit": "bars",
+                    "dontRepeat": true,
+                    "color": "yellow"
+                },
+                {
+                    "section": "Yang"
+                },
+                {
+                    "section": "Yin"
+                },
+                {
+                    "section": "Turnaround",
+                    "length": 4,
+                    "repeat": 2,
+                    "unit": "bars",
+                    "color": "purple"
+                },
+                {
+                    "section": "Verse",
+                    "repeat": 1,
+                    "color": "orange"
+                },
+                {
+                    "section": "Verse",
+                    "repeat": 2,
+                    "color": "darkOrange"
+                },
+                {
+                    "section": "Outro",
+                    "length": 6,
+                    "repeat": 2,
+                    "unit": "bars",
+                    "color": "yellow"
+                }
+            ],
+            "audio": [
+                {
+                    "name": "Click",
+                    "url": "song_assets/square lights/click.mp3"
+                },
+                {
+                    "name": "Drums",
+                    "url": "song_assets/square lights/drums.mp3"
+                },
+                {
+                    "name": "Bass",
+                    "url": "song_assets/square lights/bass.mp3"
+                },
+                {
+                    "name": "Guitar",
+                    "url": "song_assets/square lights/guitar.mp3"
+                },
+                {
+                    "name": "Pad",
+                    "url": "song_assets/square lights/pad.mp3"
                 }
             ]
         },
         {
             "title": "07SK God Complex",
             "artist": "Skeleton Crew",
-            "tempo": 100,
+            "tempo": 127,
             "structure": [
                 {
+                    "label": "",
+                    "section": "Count In",
+                    "length": 1,
+                    "unit": "bars",
+                    "color": "transparent"
+                },
+                {
                     "section": "Intro",
+                    "length": 8,
+                    "unit": "bars",
+                    "color": "yellow"
+                },
+                {
+                    "section": "Verse",
+                    "length": 8,
+                    "repeat": 2,
+                    "unit": "bars",
+                    "color": "blue"
+                },
+                {
+                    "section": "Pre Chorus",
+                    "length": 8,
+                    "repeat": 1,
+                    "unit": "bars",
+                    "color": "green"
+                },
+                {
+                    "section": "Verse"
+                },
+                {
+                    "section": "Pre Chorus"
+                },
+                {
+                    "section": "Bridge",
                     "length": 4,
+                    "repeat": 3,
+                    "unit": "bars",
+                    "color": "magenta"
+                },
+                {
+                    "section": "Transition",
+                    "length": 6,
+                    "unit": "bars",
+                    "color": "purple"
+                },
+                {
+                    "section": "Pause",
+                    "length": 2,
                     "unit": "bars",
                     "color": "gray"
+                },
+                {
+                    "section": "Outro Solo",
+                    "length": 8,
+                    "repeat": 4,
+                    "unit": "bars",
+                    "color": "orange"
+                },
+                {
+                    "section": "Outro Riff",
+                    "length": 8,
+                    "unit": "bars",
+                    "color": "yellow"
+                }
+            ],
+            "audio": [
+                {
+                    "name": "Click",
+                    "url": "song_assets/god complex/click.mp3"
+                },
+                {
+                    "name": "Drums",
+                    "url": "song_assets/god complex/drums.mp3"
+                },
+                {
+                    "name": "Bass",
+                    "url": "song_assets/god complex/bass.mp3"
+                },
+                {
+                    "name": "Guitar",
+                    "url": "song_assets/god complex/guitar.mp3"
                 }
             ]
         },
@@ -164,10 +380,35 @@
             "tempo": 100,
             "structure": [
                 {
+                    "label": "",
+                    "section": "Count In",
+                    "length": 1,
+                    "unit": "bars",
+                    "color": "transparent"
+                },
+                {
                     "section": "Intro",
                     "length": 4,
                     "unit": "bars",
                     "color": "gray"
+                }
+            ],
+            "audio": [
+                {
+                    "name": "Click",
+                    "url": "song_assets/snake basket/click.mp3"
+                },
+                {
+                    "name": "Drums",
+                    "url": "song_assets/snake basket/drums.mp3"
+                },
+                {
+                    "name": "Bass",
+                    "url": "song_assets/snake basket/bass.mp3"
+                },
+                {
+                    "name": "Guitar",
+                    "url": "song_assets/snake basket/guitar.mp3"
                 }
             ]
         },
@@ -177,10 +418,35 @@
             "tempo": 100,
             "structure": [
                 {
+                    "label": "",
+                    "section": "Count In",
+                    "length": 1,
+                    "unit": "bars",
+                    "color": "transparent"
+                },
+                {
                     "section": "Intro",
                     "length": 4,
                     "unit": "bars",
                     "color": "gray"
+                }
+            ],
+            "audio": [
+                {
+                    "name": "Click",
+                    "url": "song_assets/poema/click.mp3"
+                },
+                {
+                    "name": "Drums",
+                    "url": "song_assets/poema/drums.mp3"
+                },
+                {
+                    "name": "Bass",
+                    "url": "song_assets/poema/bass.mp3"
+                },
+                {
+                    "name": "Guitar",
+                    "url": "song_assets/poema/guitar.mp3"
                 }
             ]
         },
@@ -189,6 +455,13 @@
             "artist": "Skeleton Crew",
             "tempo": 110,
             "structure": [
+                {
+                    "label": "",
+                    "section": "Count In",
+                    "length": 1,
+                    "unit": "bars",
+                    "color": "transparent"
+                },
                 {
                     "section": "Intro",
                     "length": 2,
@@ -259,6 +532,24 @@
                     "repeat": 4,
                     "dontRepeat": true
                 }
+            ],
+            "audio": [
+                {
+                    "name": "Click",
+                    "url": "song_assets/sinking sheep/click.mp3"
+                },
+                {
+                    "name": "Drums",
+                    "url": "song_assets/sinking sheep/drums.mp3"
+                },
+                {
+                    "name": "Bass",
+                    "url": "song_assets/sinking sheep/bass.mp3"
+                },
+                {
+                    "name": "Guitar",
+                    "url": "song_assets/sinking sheep/guitar.mp3"
+                }
             ]
         },
         {
@@ -266,6 +557,13 @@
             "artist": "Skeleton Crew",
             "tempo": 120,
             "structure": [
+                {
+                    "label": "",
+                    "section": "Count In",
+                    "length": 1,
+                    "unit": "bars",
+                    "color": "transparent"
+                },
                 {
                     "section": "Intro",
                     "length": 8,
@@ -319,6 +617,24 @@
                     "repeat": 4,
                     "dontRepeat": true
                 }
+            ],
+            "audio": [
+                {
+                    "name": "Click",
+                    "url": "song_assets/stars and sun/click.mp3"
+                },
+                {
+                    "name": "Drums",
+                    "url": "song_assets/stars and sun/drums.mp3"
+                },
+                {
+                    "name": "Bass",
+                    "url": "song_assets/stars and sun/bass.mp3"
+                },
+                {
+                    "name": "Guitar",
+                    "url": "song_assets/stars and sun/guitar.mp3"
+                }
             ]
         },
         {
@@ -326,6 +642,13 @@
             "artist": "Skeleton Crew",
             "tempo": 130,
             "structure": [
+                {
+                    "label": "",
+                    "section": "Count In",
+                    "length": 1,
+                    "unit": "bars",
+                    "color": "transparent"
+                },
                 {
                     "section": "Intro",
                     "length": 3,
@@ -356,6 +679,24 @@
                     "length": 4,
                     "unit": "bars",
                     "color": "gray"
+                }
+            ],
+            "audio": [
+                {
+                    "name": "Click",
+                    "url": "song_assets/aerial funk/click.mp3"
+                },
+                {
+                    "name": "Drums",
+                    "url": "song_assets/aerial funk/drums.mp3"
+                },
+                {
+                    "name": "Bass",
+                    "url": "song_assets/aerial funk/bass.mp3"
+                },
+                {
+                    "name": "Guitar",
+                    "url": "song_assets/aerial funk/guitar.mp3"
                 }
             ]
         }
