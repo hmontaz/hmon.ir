@@ -1,7 +1,9 @@
 {
+    "$schema": "./songs.schema.json",
     "songs": [
         {
-            "title": "01SK Gibraltar",
+            "code": "01SK",
+            "name": "Gibraltar",
             "artist": "Skeleton Crew",
             "tempo": 103,
             "structure": [
@@ -68,24 +70,25 @@
             "audio": [
                 {
                     "name": "Click",
-                    "url": "song_assets/gibraltar/click.mp3"
+                    "url": "gibraltar/click.mp3"
                 },
                 {
                     "name": "Drums",
-                    "url": "song_assets/gibraltar/drums.mp3"
+                    "url": "gibraltar/drums.mp3"
                 },
                 {
                     "name": "Bass",
-                    "url": "song_assets/gibraltar/bass.mp3"
+                    "url": "gibraltar/bass.mp3"
                 },
                 {
                     "name": "Guitar",
-                    "url": "song_assets/gibraltar/guitar.mp3"
+                    "url": "gibraltar/guitar.mp3"
                 }
             ]
         },
         {
-            "title": "02SK Bowl of Foe",
+            "code": "02SK",
+            "name": "Bowl of Foe",
             "artist": "Skeleton Crew",
             "tempo": 92,
             "structure": [
@@ -166,24 +169,25 @@
             "audio": [
                 {
                     "name": "Click",
-                    "url": "song_assets/bowl of foe/click.mp3"
+                    "url": "bowl of foe/click.mp3"
                 },
                 {
                     "name": "Drums",
-                    "url": "song_assets/bowl of foe/drums.mp3"
+                    "url": "bowl of foe/drums.mp3"
                 },
                 {
                     "name": "Bass",
-                    "url": "song_assets/bowl of foe/bass.mp3"
+                    "url": "bowl of foe/bass.mp3"
                 },
                 {
                     "name": "Guitar",
-                    "url": "song_assets/bowl of foe/guitar.mp3"
+                    "url": "bowl of foe/guitar.mp3"
                 }
             ]
         },
         {
-            "title": "03SK Square Lights",
+            "code": "03SK",
+            "name": "Square Lights",
             "artist": "Skeleton Crew",
             "tempo": 132,
             "structure": [
@@ -264,28 +268,29 @@
             "audio": [
                 {
                     "name": "Click",
-                    "url": "song_assets/square lights/click.mp3"
+                    "url": "square lights/click.mp3"
                 },
                 {
                     "name": "Drums",
-                    "url": "song_assets/square lights/drums.mp3"
+                    "url": "square lights/drums.mp3"
                 },
                 {
                     "name": "Bass",
-                    "url": "song_assets/square lights/bass.mp3"
+                    "url": "square lights/bass.mp3"
                 },
                 {
                     "name": "Guitar",
-                    "url": "song_assets/square lights/guitar.mp3"
+                    "url": "square lights/guitar.mp3"
                 },
                 {
                     "name": "Pad",
-                    "url": "song_assets/square lights/pad.mp3"
+                    "url": "square lights/pad.mp3"
                 }
             ]
         },
         {
-            "title": "07SK God Complex",
+            "code": "07SK",
+            "name": "God Complex",
             "artist": "Skeleton Crew",
             "tempo": 127,
             "structure": [
@@ -358,26 +363,118 @@
             "audio": [
                 {
                     "name": "Click",
-                    "url": "song_assets/god complex/click.mp3"
+                    "url": "god complex/click.mp3"
                 },
                 {
                     "name": "Drums",
-                    "url": "song_assets/god complex/drums.mp3"
+                    "url": "god complex/drums.mp3"
                 },
                 {
                     "name": "Bass",
-                    "url": "song_assets/god complex/bass.mp3"
+                    "url": "god complex/bass.mp3"
                 },
                 {
                     "name": "Guitar",
-                    "url": "song_assets/god complex/guitar.mp3"
+                    "url": "god complex/guitar.mp3"
                 }
             ]
         },
         {
-            "title": "08SK Snake Basket",
+            "code": "08SK",
+            "name": "Snake Basket",
             "artist": "Skeleton Crew",
             "tempo": 100,
+            "structure": [
+                {
+                    "label": "",
+                    "section": "Count In",
+                    "length": 1,
+                    "unit": "bars",
+                    "color": "transparent"
+                },
+                {
+                    "section": "Drums",
+                    "length": 4,
+                    "unit": "bars",
+                    "color": "yellow"
+                },
+                {
+                    "section": "Intro",
+                    "length": 5,
+                    "unit": "bars",
+                    "color": "gray"
+                },
+                {
+                    "section": "Verse",
+                    "length": 10,
+                    "unit": "bars",
+                    "color": "blue",
+                    "repeat": 2
+                },
+                {
+                    "section": "Riff I",
+                    "length": 4,
+                    "unit": "bars",
+                    "color": "orange",
+                    "repeat": 2
+                },
+                {
+                    "section": "Riff II",
+                    "length": 4,
+                    "unit": "bars",
+                    "color": "green",
+                    "repeat": 2
+                },
+                {
+                    "section": "Verse"
+                },
+                {
+                    "section": "Riff I"
+                },
+                {
+                    "label": "Solo",
+                    "section": "Solo - Riff II",
+                    "length": 4,
+                    "unit": "bars",
+                    "color": "deepPink",
+                    "repeat": 4
+                },
+                {
+                    "label": "Ending",
+                    "section": "Ending - Riff I",
+                    "length": 4,
+                    "unit": "bars",
+                    "color": "yellow"
+                }
+            ],
+            "audio": [
+                {
+                    "name": "Click",
+                    "url": "snake basket/click.mp3"
+                },
+                {
+                    "name": "Drums",
+                    "url": "snake basket/drums.mp3"
+                },
+                {
+                    "name": "Bass",
+                    "url": "snake basket/bass.mp3"
+                },
+                {
+                    "name": "Guitar",
+                    "url": "snake basket/guitar.mp3"
+                },
+                {
+                    "name": "Keys",
+                    "url": "snake basket/keys.mp3"
+                }
+            ]
+        },
+        {
+            "code": "10SK",
+            "name": "Poema",
+            "artist": "Skeleton Crew",
+            "tempo": 80,
             "structure": [
                 {
                     "label": "",
@@ -391,67 +488,71 @@
                     "length": 4,
                     "unit": "bars",
                     "color": "gray"
-                }
-            ],
-            "audio": [
-                {
-                    "name": "Click",
-                    "url": "song_assets/snake basket/click.mp3"
-                },
-                {
-                    "name": "Drums",
-                    "url": "song_assets/snake basket/drums.mp3"
-                },
-                {
-                    "name": "Bass",
-                    "url": "song_assets/snake basket/bass.mp3"
-                },
-                {
-                    "name": "Guitar",
-                    "url": "song_assets/snake basket/guitar.mp3"
-                }
-            ]
-        },
-        {
-            "title": "10SK Poema",
-            "artist": "Skeleton Crew",
-            "tempo": 100,
-            "structure": [
-                {
-                    "label": "",
-                    "section": "Count In",
-                    "length": 1,
-                    "unit": "bars",
-                    "color": "transparent"
                 },
                 {
                     "section": "Intro",
+                    "repeat": 2
+                },
+                {
+                    "section": "Verse",
+                    "length": 8,
+                    "unit": "bars",
+                    "color": "blue"
+                },
+                {
+                    "section": "Interlude",
+                    "length": 8,
+                    "unit": "bars",
+                    "color": "purple",
+                    "repeat": 2
+                },
+                {
+                    "section": "Verse"
+                },
+                {
+                    "section": "Chorus",
                     "length": 4,
                     "unit": "bars",
-                    "color": "gray"
+                    "color": "green",
+                    "repeat": 4
+                },
+                {
+                    "section": "Ending",
+                    "length": 5,
+                    "unit": "bars",
+                    "color": "yellow"
                 }
             ],
             "audio": [
                 {
                     "name": "Click",
-                    "url": "song_assets/poema/click.mp3"
+                    "url": "poema/click.mp3"
                 },
                 {
                     "name": "Drums",
-                    "url": "song_assets/poema/drums.mp3"
+                    "url": "poema/drums.mp3"
                 },
                 {
                     "name": "Bass",
-                    "url": "song_assets/poema/bass.mp3"
+                    "url": "poema/bass.mp3"
                 },
                 {
                     "name": "Guitar",
-                    "url": "song_assets/poema/guitar.mp3"
+                    "url": "poema/guitar.mp3"
+                },
+                {
+                    "name": "Vocals",
+                    "url": "poema/vocals.mp3"
+                },
+                {
+                    "name": "Rhythm Guitar",
+                    "url": "poema/rhythm guitar.mp3"
                 }
             ]
         },
         {
-            "title": "11SK Sinking Sheep",
+            "code": "11SK",
+            "name": "Sinking Sheep",
             "artist": "Skeleton Crew",
             "tempo": 110,
             "structure": [
@@ -499,27 +600,19 @@
                 {
                     "label": "Riff",
                     "section": "Riff",
-                    "length": 6,
+                    "length": 4,
                     "unit": "bars",
+                    "repeat": 4,
                     "color": "orange"
                 },
                 {
-                    "section": "Riff"
-                },
-                {
-                    "section": "Riff"
-                },
-                {
-                    "section": "Riff"
-                },
-                {
-                    "section": "Riff"
-                },
-                {
-                    "section": "Riff"
-                },
-                {
                     "section": "Pause",
+                    "length": 2,
+                    "unit": "bars",
+                    "color": "gray"
+                },
+                {
+                    "section": "Clean",
                     "length": 4,
                     "unit": "bars",
                     "color": "gray"
@@ -527,33 +620,33 @@
                 {
                     "section": "Outro",
                     "length": 12,
-                    "unit": "bars",
-                    "color": "magenta",
                     "repeat": 4,
-                    "dontRepeat": true
+                    "unit": "bars",
+                    "color": "magenta"
                 }
             ],
             "audio": [
                 {
                     "name": "Click",
-                    "url": "song_assets/sinking sheep/click.mp3"
+                    "url": "sinking sheep/click.mp3"
                 },
                 {
                     "name": "Drums",
-                    "url": "song_assets/sinking sheep/drums.mp3"
+                    "url": "sinking sheep/drums.mp3"
                 },
                 {
                     "name": "Bass",
-                    "url": "song_assets/sinking sheep/bass.mp3"
+                    "url": "sinking sheep/bass.mp3"
                 },
                 {
                     "name": "Guitar",
-                    "url": "song_assets/sinking sheep/guitar.mp3"
+                    "url": "sinking sheep/guitar.mp3"
                 }
             ]
         },
         {
-            "title": "12SK Stars & Sun",
+            "code": "12SK",
+            "name": "Stars & Sun",
             "artist": "Skeleton Crew",
             "tempo": 120,
             "structure": [
@@ -614,31 +707,35 @@
                     "length": 8,
                     "unit": "bars",
                     "color": "orange",
-                    "repeat": 4,
-                    "dontRepeat": true
+                    "repeat": 4
                 }
             ],
             "audio": [
                 {
                     "name": "Click",
-                    "url": "song_assets/stars and sun/click.mp3"
+                    "url": "stars & sun/click.mp3"
                 },
                 {
                     "name": "Drums",
-                    "url": "song_assets/stars and sun/drums.mp3"
+                    "url": "stars & sun/drums.mp3"
                 },
                 {
                     "name": "Bass",
-                    "url": "song_assets/stars and sun/bass.mp3"
+                    "url": "stars & sun/bass.mp3"
                 },
                 {
                     "name": "Guitar",
-                    "url": "song_assets/stars and sun/guitar.mp3"
+                    "url": "stars & sun/guitar.mp3"
+                },
+                {
+                    "name": "Keys",
+                    "url": "stars & sun/keys.mp3"
                 }
             ]
         },
         {
-            "title": "13SK Aerial Funk",
+            "code": "13SK",
+            "name": "Aerial Funk",
             "artist": "Skeleton Crew",
             "tempo": 130,
             "structure": [
@@ -653,7 +750,7 @@
                     "section": "Intro",
                     "length": 3,
                     "unit": "bars",
-                    "color": "gray",
+                    "color": "yellow",
                     "repeat": 4
                 },
                 {
@@ -661,8 +758,7 @@
                     "length": 12,
                     "unit": "bars",
                     "color": "blue",
-                    "repeat": 4,
-                    "dontRepeat": true
+                    "repeat": 4
                 },
                 {
                     "section": "Bridge",
@@ -684,19 +780,23 @@
             "audio": [
                 {
                     "name": "Click",
-                    "url": "song_assets/aerial funk/click.mp3"
+                    "url": "aerial funk/click.mp3"
                 },
                 {
                     "name": "Drums",
-                    "url": "song_assets/aerial funk/drums.mp3"
+                    "url": "aerial funk/drums.mp3"
                 },
                 {
                     "name": "Bass",
-                    "url": "song_assets/aerial funk/bass.mp3"
+                    "url": "aerial funk/bass.mp3"
                 },
                 {
                     "name": "Guitar",
-                    "url": "song_assets/aerial funk/guitar.mp3"
+                    "url": "aerial funk/guitar.mp3"
+                },
+                {
+                    "name": "Pad",
+                    "url": "aerial funk/pad.mp3"
                 }
             ]
         }

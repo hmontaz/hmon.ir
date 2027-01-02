@@ -1,0 +1,89 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Setlists",
+    "description": "Ordered song lists and their Live-mode overrides.",
+    "type": "object",
+    "required": ["setlists"],
+    "additionalProperties": false,
+    "properties": {
+        "$schema": {
+            "type": "string",
+            "description": "Relative path to this JSON Schema, used by editors."
+        },
+        "setlists": {
+            "type": "array",
+            "description": "Available Live setlists; an empty array hides the mode switch.",
+            "items": { "$ref": "#/definitions/setlist" }
+        }
+    },
+    "definitions": {
+        "setlist": {
+            "type": "object",
+            "required": ["title", "songs"],
+            "additionalProperties": false,
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "description": "Optional setlist identifier; currently not used by the app."
+                },
+                "title": {
+                    "type": "string",
+                    "description": "Setlist selector label."
+                },
+                "subtitle": {
+                    "type": "string",
+                    "description": "Text displayed beneath the setlist selector."
+                },
+                "songs": {
+                    "type": "array",
+                    "minItems": 1,
+                    "description": "Songs in performance order.",
+                    "items": { "$ref": "#/definitions/song" }
+                }
+            }
+        },
+        "song": {
+            "type": "object",
+            "required": ["code"],
+            "additionalProperties": false,
+            "properties": {
+                "code": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "description": "Code of an existing song in songs.json."
+                },
+                "name": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "description": "Optional display name for this setlist."
+                },
+                "tempo": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Optional Live tempo in BPM; must be within 80% to 120% of the original song tempo."
+                },
+                "tracks": {
+                    "type": "array",
+                    "description": "Live track settings. Unlisted tracks are disabled except Click.",
+                    "items": { "$ref": "#/definitions/trackSetting" }
+                }
+            }
+        },
+        "trackSetting": {
+            "type": "object",
+            "required": ["name", "disabled"],
+            "additionalProperties": false,
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "description": "Name of a track in the referenced song, matched case-insensitively. Do not list the same track twice."
+                },
+                "disabled": {
+                    "type": "boolean",
+                    "description": "Disabled tracks are not preloaded or played in Live mode."
+                }
+            }
+        }
+    }
+}

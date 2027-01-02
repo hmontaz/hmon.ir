@@ -1,0 +1,208 @@
+{
+    "$schema": "./setlists.schema.json",
+    "setlists": [
+        {
+            "id": "live-at-pandoras-box-jan-3",
+            "title": "Jan 3, 2027",
+            "subtitle": "Live at Pandora's Box",
+            "songs": [
+                {
+                    "code": "03SK",
+                    "name": "SQUARE LIGHTS",
+                    "tracks": [
+                        {
+                            "name": "Click",
+                            "disabled": false
+                        },
+                        {
+                            "name": "Drums",
+                            "disabled": true
+                        },
+                        {
+                            "name": "Bass",
+                            "disabled": true
+                        },
+                        {
+                            "name": "Guitar",
+                            "disabled": true
+                        },
+                        {
+                            "name": "Pad",
+                            "disabled": true
+                        }
+                    ]
+                },
+                {
+                    "code": "02SK",
+                    "name": "BOWL OF FOE",
+                    "tracks": [
+                        {
+                            "name": "Click",
+                            "disabled": false
+                        },
+                        {
+                            "name": "Drums",
+                            "disabled": true
+                        },
+                        {
+                            "name": "Bass",
+                            "disabled": true
+                        },
+                        {
+                            "name": "Guitar",
+                            "disabled": true
+                        }
+                    ]
+                },
+                {
+                    "code": "07SK",
+                    "name": "GOD COMPLEX",
+                    "tracks": [
+                        {
+                            "name": "Click",
+                            "disabled": false
+                        },
+                        {
+                            "name": "Drums",
+                            "disabled": true
+                        },
+                        {
+                            "name": "Bass",
+                            "disabled": true
+                        },
+                        {
+                            "name": "Guitar",
+                            "disabled": true
+                        }
+                    ]
+                },
+                {
+                    "code": "01SK",
+                    "name": "GIBRALTAR",
+                    "tracks": [
+                        {
+                            "name": "Click",
+                            "disabled": false
+                        },
+                        {
+                            "name": "Drums",
+                            "disabled": true
+                        },
+                        {
+                            "name": "Bass",
+                            "disabled": true
+                        },
+                        {
+                            "name": "Guitar",
+                            "disabled": true
+                        }
+                    ]
+                },
+                {
+                    "code": "10SK",
+                    "name": "POEMA",
+                    "tracks": [
+                        {
+                            "name": "Click",
+                            "disabled": false
+                        },
+                        {
+                            "name": "Drums",
+                            "disabled": true
+                        },
+                        {
+                            "name": "Bass",
+                            "disabled": true
+                        },
+                        {
+                            "name": "Guitar",
+                            "disabled": true
+                        },
+                        {
+                            "name": "Vocals",
+                            "disabled": true
+                        },
+                        {
+                            "name": "Rhythm Guitar",
+                            "disabled": true
+                        }
+                    ]
+                },
+                {
+                    "code": "08SK",
+                    "name": "SNAKE BASKET",
+                    "tracks": [
+                        {
+                            "name": "Click",
+                            "disabled": false
+                        },
+                        {
+                            "name": "Drums",
+                            "disabled": true
+                        },
+                        {
+                            "name": "Bass",
+                            "disabled": true
+                        },
+                        {
+                            "name": "Guitar",
+                            "disabled": true
+                        },
+                        {
+                            "name": "Keys",
+                            "disabled": true
+                        }
+                    ]
+                },
+                {
+                    "code": "12SK",
+                    "name": "STARS & SUN",
+                    "tracks": [
+                        {
+                            "name": "Click",
+                            "disabled": false
+                        },
+                        {
+                            "name": "Drums",
+                            "disabled": true
+                        },
+                        {
+                            "name": "Bass",
+                            "disabled": true
+                        },
+                        {
+                            "name": "Guitar",
+                            "disabled": true
+                        },
+                        {
+                            "name": "Keys",
+                            "disabled": true
+                        }
+                    ]
+                },
+                {
+                    "code": "11SK",
+                    "name": "SINKING SHEEP",
+                    "tracks": [
+                        {
+                            "name": "Click",
+                            "disabled": false
+                        },
+                        {
+                            "name": "Drums",
+                            "disabled": true
+                        },
+                        {
+                            "name": "Bass",
+                            "disabled": true
+                        },
+                        {
+                            "name": "Guitar",
+                            "disabled": true
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

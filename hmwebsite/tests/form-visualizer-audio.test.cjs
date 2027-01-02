@@ -97,8 +97,21 @@ function setup(t, fetchAudio = async () => ({ ok: true, arrayBuffer: async () =>
 	}
 	const playButton = { addEventListener(name, callback) { this.click = callback } }
 	const stopButton = { addEventListener(name, callback) { this.click = callback } }
+	const loopButton = control()
+	const tempoDownButton = control()
+	const tempoUpButton = control()
+	const tempoResetButton = control()
+	const tempoControl = control()
+	const tempoLiveValue = { textContent: '' }
+	const tempoValue = { ...control(), value: '', select() {}, blur() {} }
+	Object.defineProperty(tempoValue, 'valueAsNumber', { get() { return Number(this.value) } })
 	const error = { textContent: '' }
-	const elements = { '[data-audio-play]': playButton, '[data-audio-stop]': stopButton, '.audio-error': error }
+	const elements = {
+		'[data-audio-play]': playButton, '[data-audio-stop]': stopButton, '[data-audio-loop]': loopButton,
+		'[data-tempo-down]': tempoDownButton, '[data-tempo-up]': tempoUpButton,
+		'[data-tempo-reset]': tempoResetButton, '[data-tempo-control]': tempoControl,
+		'[data-tempo-value]': tempoValue, '[data-tempo-live]': tempoLiveValue, '.audio-error': error
+	}
 	const channels = [0, 1].map(index => {
 		const controls = {
 			'.mixer-volume': control(), '.mixer-solo': control(), '.mixer-mute': control(),
@@ -108,8 +121,130 @@ function setup(t, fetchAudio = async () => ({ ok: true, arrayBuffer: async () =>
 	})
 	const element = { querySelector: selector => elements[selector], querySelectorAll: () => channels }
 	const tracks = [{ name: 'Click', url: 'click.mp3' }, { name: 'Drums', url: 'drums.mp3' }]
-	return { element, tracks, playButton, stopButton, error, sources, channels, gains, panners, analysers, splitters, runFrame: time => frame?.(time), hasFrame: () => !!frame }
+	return {
+		element, tracks, playButton, stopButton, loopButton, tempoDownButton, tempoUpButton,
+		tempoResetButton, tempoControl, tempoValue, tempoLiveValue, error, sources, channels,
+		gains, panners, analysers, splitters, runFrame: time => frame?.(time), hasFrame: () => !!frame
+	}
 }
+
+test('tempo controls step by one BPM, scroll, clamp and reset to the original', async t => {
+	const { AudioPlayer } = await playerModule
+	const { element, tracks, tempoDownButton, tempoUpButton, tempoResetButton, tempoControl, tempoValue } = setup(t)
+	const changes = []
+	const player = new AudioPlayer(element, tracks, new URL('http://localhost/songs.json'), {
+		tempo: 100,
+		onTempoChange: (factor, bpm) => changes.push([factor, bpm])
+	})
+	assert.equal(tempoValue.value, '100')
+	assert.equal(tempoResetButton.disabled, true)
+	tempoDownButton.click()
+	assert.equal(tempoValue.value, '99')
+	assert.equal(tempoControl['data-modified'], 'true')
+	assert.equal(tempoResetButton.disabled, false)
+	let prevented = false
+	tempoControl.wheel({ deltaY: -1, preventDefault() { prevented = true } })
+	assert.equal(prevented, true)
+	assert.equal(tempoValue.value, '100')
+	tempoControl.wheel({ deltaY: 1, preventDefault() {} })
+	assert.equal(tempoValue.value, '99')
+	tempoValue.value = '105'
+	tempoValue.change()
+	assert.equal(tempoValue.value, '105')
+	for (let index = 0; index < 20; index++) tempoUpButton.click()
+	assert.equal(tempoValue.value, '120')
+	assert.equal(tempoUpButton.disabled, true)
+	tempoResetButton.click()
+	assert.equal(tempoValue.value, '100')
+	assert.equal(tempoControl['data-modified'], 'false')
+	assert.equal(tempoResetButton.disabled, true)
+	assert.deepEqual(changes.at(-1), [1, 100])
+	for (let index = 0; index < 20; index++) tempoDownButton.click()
+	assert.equal(tempoValue.value, '80')
+	assert.equal(tempoDownButton.disabled, true)
+})
+
+test('looping can be toggled during playback without restarting or stopping sources', async t => {
+	const { AudioPlayer } = await playerModule
+	const { element, tracks, sources, loopButton, error } = setup(t)
+	const starts = []
+	const player = new AudioPlayer(element, tracks, new URL('http://localhost/songs.json'), {
+		onStart: (context, when, offset, loop) => starts.push({ offset, loop })
+	})
+	await player.selectSection(2, 6)
+	const playingSources = [...sources]
+	player.context.currentTime = playingSources[0].when + 1
+	loopButton.click()
+	assert.equal(loopButton['aria-pressed'], 'true')
+	assert.deepEqual(playingSources.map(source => [source.loop, source.loopStart, source.loopEnd]),
+		[[true, 2, 6], [true, 2, 6]])
+	assert.equal(sources.length, 2)
+	assert.equal(starts.length, 1)
+	player.context.currentTime = playingSources[0].when + 5.5
+	loopButton.click()
+	assert.equal(loopButton['aria-pressed'], 'false')
+	assert.ok(playingSources.every(source => !source.stopped))
+	assert.ok(playingSources.every(source => !source.loop))
+	assert.equal(sources.length, 2)
+	assert.equal(starts.length, 1)
+	player.stop()
+	loopButton.click()
+	await player.selectSection(8, 11)
+	assert.match(error.textContent, /section ends after a backing track ends/)
+})
+
+test('loop can be armed before selecting a section without restarting normal playback', async t => {
+	const { AudioPlayer } = await playerModule
+	const { element, tracks, sources, loopButton } = setup(t)
+	const player = new AudioPlayer(element, tracks, new URL('http://localhost/songs.json'))
+	loopButton.click()
+	assert.equal(loopButton['aria-pressed'], 'true')
+	await player.play()
+	assert.deepEqual(sources.map(source => [source.offset, source.loop]), [[0, undefined], [0, undefined]])
+	loopButton.click()
+	loopButton.click()
+	assert.equal(sources.length, 2)
+	assert.ok(sources.every(source => !source.stopped))
+	assert.ok(sources.every(source => !source.loop))
+	await player.selectSection(2, 6)
+	assert.ok(sources.slice(0, 2).every(source => source.stopped))
+	assert.deepEqual(sources.slice(2).map(source => [source.offset, source.loopStart, source.loopEnd]),
+		[[2, 2, 6], [2, 2, 6]])
+})
+
+test('mixer settings apply by name and click mute uses the normal mixer callback', async t => {
+	const { AudioPlayer } = await playerModule
+	const { element, tracks, channels, gains, panners } = setup(t)
+	const changes = []
+	const player = new AudioPlayer(element, tracks, new URL('http://localhost/songs.json'), {
+		onMixerChange: (name, settings) => changes.push([name, settings])
+	})
+	player.applyMixerSettings('CLICK', { volume: 40, pan: -0.5, muted: false, solo: true })
+	await player.play()
+	assert.equal(gains[0].gain.value, 0.5)
+	assert.equal(gains[1].gain.value, 0)
+	assert.equal(panners[0].pan.value, -0.5)
+	player.toggleClick()
+	assert.equal(channels[0].controls['.mixer-mute']['aria-pressed'], 'true')
+	assert.deepEqual(changes, [['Click', { volume: 40, pan: -0.5, muted: true, solo: true }]])
+	assert.equal(gains[0].gain.value, 0)
+})
+
+test('changing sections while looping and restarting preserves the selected loop', async t => {
+	const { AudioPlayer } = await playerModule
+	const { element, tracks, sources, loopButton } = setup(t)
+	const player = new AudioPlayer(element, tracks, new URL('http://localhost/songs.json'))
+	await player.selectSection(1, 3)
+	loopButton.click()
+	await new Promise(resolve => setImmediate(resolve))
+	await player.selectSection(4, 7)
+	assert.deepEqual(sources.slice(-2).map(source => [source.offset, source.loopStart, source.loopEnd]),
+		[[4, 4, 7], [4, 4, 7]])
+	player.stop()
+	await player.play()
+	assert.deepEqual(sources.slice(-2).map(source => [source.offset, source.loopStart, source.loopEnd]),
+		[[4, 4, 7], [4, 4, 7]])
+})
 
 test('play schedules every track at exactly the same time and stop stops all', async t => {
 	const { AudioPlayer } = await playerModule
@@ -219,6 +354,105 @@ test('a failed track prevents all playback, reports the error and allows retry',
 	await player.play()
 	assert.equal(error.textContent, '')
 	assert.equal(sources.length, 2)
+})
+
+test('live mode temporarily solos Click, locks the mixer, hides looping and restores prior settings', async t => {
+	const { AudioPlayer } = await playerModule
+	const { element, tracks, loopButton } = setup(t)
+	const player = new AudioPlayer(element, tracks, new URL('http://localhost/songs.json'))
+	player.channels[0].muted = true
+	player.channels[1].solo = true
+	player.toggleLoop()
+
+	player.setLiveMode(true)
+	assert.equal(player.liveMode, true)
+	assert.deepEqual(player.channels.map(channel => [channel.muted, channel.solo]), [[false, true], [false, false]])
+	assert.equal(player.channels[0].controls.volume.disabled, true)
+	assert.equal(player.channels[0].controls.pan.disabled, true)
+	assert.equal(player.channels[0].controls.mute.disabled, true)
+	assert.equal(player.channels[0].controls.solo.disabled, true)
+	assert.equal(loopButton.hidden, true)
+	assert.equal(loopButton.disabled, true)
+	assert.equal(player.loopEnabled, false)
+
+	player.setLiveMode(false)
+	assert.equal(player.liveMode, false)
+	assert.deepEqual(player.channels.map(channel => [channel.muted, channel.solo]), [[true, false], [false, true]])
+	assert.equal(player.channels[0].controls.volume.disabled, false)
+	assert.equal(loopButton.hidden, false)
+	assert.equal(loopButton.disabled, false)
+	assert.equal(player.loopEnabled, false)
+})
+
+test('live playback fetches only enabled tracks and reuses a complete preload', async t => {
+	const { AudioPlayer } = await playerModule
+	const fetched = []
+	let finishLoading
+	const { element, tracks, sources } = setup(t, url => {
+		fetched.push(url.pathname)
+		return new Promise(resolve => { finishLoading = resolve })
+	})
+	const player = new AudioPlayer(element, tracks, new URL('http://localhost/songs.json'))
+	player.setLiveMode(true, [{ name: 'Drums', disabled: true }, { name: 'Click', disabled: false }])
+	const preloading = player.preloadTrack(0)
+	const playing = player.play()
+	assert.deepEqual(fetched, ['/click.mp3'])
+	finishLoading({ ok: true, arrayBuffer: async () => new ArrayBuffer(4) })
+	await Promise.all([preloading, playing])
+	assert.equal(sources.length, 1)
+	assert.deepEqual(fetched, ['/click.mp3'])
+	player.stop()
+	player.setLiveMode(false)
+	const practice = player.play()
+	assert.deepEqual(fetched, ['/click.mp3', '/drums.mp3'])
+	finishLoading({ ok: true, arrayBuffer: async () => new ArrayBuffer(4) })
+	await practice
+	assert.equal(sources.length, 3)
+})
+
+test('live native-tempo playback waits for the full enabled track before using a blob', async t => {
+	const { AudioPlayer } = await playerModule
+	const requests = []
+	let finishLoading
+	const { element, tracks } = setup(t, url => {
+		requests.push(url.pathname)
+		return new Promise(resolve => { finishLoading = resolve })
+	})
+	global.AudioContext.prototype.createMediaElementSource = () => ({ connect() {}, disconnect() {} })
+	const media = {
+		readyState: 1, duration: 10, currentTime: 0, seeking: false, preservesPitch: false,
+		addEventListener() {}, load() {}, play() { this.played = true; return Promise.resolve() }, pause() {}
+	}
+	const player = new AudioPlayer(element, tracks, new URL('http://localhost/songs.json'), {
+		tempo: 100, tempoBpm: 110, createMediaElement: () => media
+	})
+	player.setLiveMode(true)
+	const playing = player.play()
+	assert.deepEqual(requests, ['/click.mp3'])
+	assert.equal(media.played, undefined)
+	finishLoading({ ok: true, arrayBuffer: async () => new ArrayBuffer(4) })
+	await playing
+	assert.equal(media.played, true)
+	assert.match(media.src, /^blob:/)
+	assert.equal(media.preservesPitch, true)
+	player.stop()
+	URL.revokeObjectURL(media.src)
+})
+
+test('setlist settings can enable additional live tracks', async t => {
+	const { AudioPlayer } = await playerModule
+	const fetched = []
+	const { element, tracks, sources } = setup(t, async url => {
+		fetched.push(url.pathname)
+		return { ok: true, arrayBuffer: async () => new ArrayBuffer(4) }
+	})
+	const player = new AudioPlayer(element, tracks, new URL('http://localhost/songs.json'))
+	player.setLiveMode(true, [{ name: 'Click', disabled: false }, { name: 'Drums', disabled: false }])
+	await player.play()
+	assert.deepEqual(fetched, ['/click.mp3', '/drums.mp3'])
+	assert.equal(sources.length, 2)
+	assert.deepEqual(player.channels.map(channel => channel.solo), [false, false])
+	player.stop()
 })
 
 test('controls reset only after every track ends', async t => {
