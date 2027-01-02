@@ -55,6 +55,25 @@ export class Song {
         return normalized;
     }
 
+    durationSeconds(tempo = this.song.tempo) {
+        const beatsPerBar = this.song.beatsPerBar == null ? 4 : Number(this.song.beatsPerBar);
+        const beatsPerMinute = Number(tempo);
+        if (!Number.isFinite(beatsPerBar) || beatsPerBar <= 0 ||
+            !Number.isFinite(beatsPerMinute) || beatsPerMinute <= 0) {
+            return null;
+        }
+
+        const beats = this.normalizedSections(this.song.structure || []).reduce((total, section) => {
+            if (!Number.isFinite(section.length) || section.length <= 0) return total;
+            const sectionBeats = section.unit === "beat" || section.unit === "beats"
+                ? section.length
+                : section.length * beatsPerBar;
+            const repeat = section.dontRepeat ? section.repeat : 1;
+            return total + sectionBeats * repeat;
+        }, 0);
+        return beats * 60 / beatsPerMinute;
+    }
+
     render() {
         const { song, theme } = this;
         const layout = theme.layout || {};
@@ -89,8 +108,10 @@ export class Song {
 
         const svgHeight = Number(layout.sectionHeight ?? 40)
             + Number(layout.barGap ?? 1) + Number(layout.barHeight ?? 4);
-        const artist = song.artist ? `<span class="song-artist">${escapeHtml(song.artist)}</span>` : "";
-        const tempo = song.tempo ? `<div class="tempo">${escapeHtml(song.tempo)} BPM</div>` : "";
+        const canAdjustTempo = validTempo && song.audio?.length;
+        const staticTempo = song.tempo && !canAdjustTempo
+            ? `<div class="tempo">${escapeHtml(song.tempo)} BPM</div>`
+            : "";
         const audio = (song.audio || []).map((track, index) => `
             <div class="mixer-channel" data-audio-channel="${index}" role="group" aria-label="${escapeHtml(track.name)}">
               <div class="mixer-controls">
@@ -129,10 +150,7 @@ export class Song {
 
         return `
         <article class="song" style="margin-bottom: ${layout.songGap ?? 24}px">
-          <header class="song-header">
-            ${artist}            
-          </header>  
-          ${tempo}
+          ${staticTempo}
           <div class="scroll-container">
             <div class="visualization">
               <svg class="song-svg" width="${totalWidth}" height="${svgHeight}" viewBox="0 0 ${totalWidth} ${svgHeight}"
@@ -144,13 +162,35 @@ export class Song {
           ${audio ? `<div class="mixer" aria-label="Track mixer">${audio}</div>` : ""}
           ${audio ? `
           <div class="audio-player" role="group" aria-label="${escapeHtml(song.title)} backing tracks">
-            <div class="transport-heading">Transport</div>
-            <div class="audio-controls">              
+            <div class="audio-controls">
+              <button type="button" class="transport-button" data-audio-loop aria-label="Loop selected section" aria-keyshortcuts="/" aria-pressed="false" title="Loop selected section (/)"><img src="${new URL("../icons/loop.svg", import.meta.url).href}" alt=""></button>
               <button type="button" class="transport-button transport-stop" data-audio-stop aria-label="Stop" title="Stop" disabled><img src="${new URL("../icons/stop.svg", import.meta.url).href}" alt=""></button>
               <button type="button" class="transport-button transport-play" data-audio-play aria-label="Play" title="Play"><img src="${new URL("../icons/play.svg", import.meta.url).href}" alt=""></button>
+              ${canAdjustTempo ? `
+              <div class="tempo-control" data-tempo-control role="group" aria-label="Playback tempo">
+                <div class="tempo-stepper">
+                  <button type="button" class="tempo-adjust" data-tempo-down aria-label="Decrease tempo" title="Decrease tempo">
+                    <img src="${new URL("../icons/tempo-minus.svg", import.meta.url).href}" alt="">
+                  </button>
+                  <label class="tempo-display">
+                    <input class="tempo-value" data-tempo-value type="number" min="${Math.ceil(Number(song.tempo) * 0.8)}"
+                           max="${Math.floor(Number(song.tempo) * 1.2)}" step="1" value="${escapeHtml(song.tempo)}"
+                           aria-label="Tempo in beats per minute">
+                    <span>BPM</span>
+                  </label>
+                  <button type="button" class="tempo-adjust" data-tempo-up aria-label="Increase tempo" title="Increase tempo">
+                    <img src="${new URL("../icons/tempo-plus.svg", import.meta.url).href}" alt="">
+                  </button>
+                </div>
+                <button type="button" class="tempo-reset" data-tempo-reset aria-label="Restore original tempo"
+                        title="Restore original tempo (${escapeHtml(song.tempo)} BPM)">
+                  <img src="${new URL("../icons/tempo-reset.svg", import.meta.url).href}" alt="">
+                </button>
+                <span class="sr-only" data-tempo-live aria-live="polite"></span>
+              </div>` : ""}
               <span class="audio-error" role="status"></span>
             </div>
-            ${validTempo ? "" : `<div class="audio-error">Bar highlighting requires a positive tempo.</div>`}
+            ${canAdjustTempo ? "" : `<div class="audio-error">Bar highlighting requires a positive tempo.</div>`}
           </div>` : ""}
         </article>`;
     }

@@ -1,0 +1,133 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Song catalog",
+    "description": "Songs and their structures and backing tracks.",
+    "type": "object",
+    "required": ["songs"],
+    "additionalProperties": false,
+    "properties": {
+        "$schema": {
+            "type": "string",
+            "description": "Relative path to this JSON Schema, used by editors."
+        },
+        "songs": {
+            "type": "array",
+            "minItems": 1,
+            "description": "Songs available in Practice and referenced by setlists.",
+            "items": { "$ref": "#/definitions/song" }
+        }
+    },
+    "definitions": {
+        "song": {
+            "type": "object",
+            "required": ["code", "name", "structure"],
+            "additionalProperties": false,
+            "properties": {
+                "code": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "description": "Unique, stable song code used by setlists and saved settings."
+                },
+                "name": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "description": "Song name, displayed alongside its code in Practice mode."
+                },
+                "title": {
+                    "type": "string",
+                    "description": "Optional legacy display title; otherwise the code and name are combined."
+                },
+                "artist": {
+                    "type": "string",
+                    "description": "Artist displayed below the song selector in Practice mode."
+                },
+                "tempo": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "description": "Original tempo in beats per minute. Required for bar highlighting and setlist duration."
+                },
+                "beatsPerBar": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "default": 4,
+                    "description": "Number of tempo beats in a bar."
+                },
+                "structure": {
+                    "type": "array",
+                    "description": "Ordered sections of the song.",
+                    "items": { "$ref": "#/definitions/section" }
+                },
+                "audio": {
+                    "type": "array",
+                    "description": "Backing tracks. Track names should be unique, ignoring case.",
+                    "items": { "$ref": "#/definitions/track" }
+                }
+            }
+        },
+        "section": {
+            "type": "object",
+            "required": ["section"],
+            "additionalProperties": false,
+            "description": "A later occurrence of the same section inherits all omitted properties from its previous occurrence.",
+            "properties": {
+                "section": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "description": "Section name and inheritance key."
+                },
+                "label": {
+                    "type": "string",
+                    "description": "Displayed label; defaults to the section name when not inherited. Use an empty string to hide it."
+                },
+                "length": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "description": "Section length in the specified unit. The first occurrence needs a length to be displayed."
+                },
+                "unit": {
+                    "type": "string",
+                    "enum": ["bar", "bars", "beat", "beats"],
+                    "default": "bars",
+                    "description": "Length unit. Unknown units are treated as bars."
+                },
+                "color": {
+                    "type": "string",
+                    "description": "Color name from theme.json; unknown colors fall back to gray."
+                },
+                "repeat": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "default": 1,
+                    "description": "Number of times the section is played and normally displayed."
+                },
+                "dontRepeat": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Display a repeated section once with a multiplier while retaining its full duration."
+                }
+            }
+        },
+        "track": {
+            "type": "object",
+            "required": ["name", "url"],
+            "additionalProperties": false,
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "description": "Track name, used by mixer settings and setlist overrides."
+                },
+                "url": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "description": "Audio URL; relative paths resolve against songs.json."
+                },
+                "icon": {
+                    "type": "string",
+                    "examples": ["click", "drums", "drums-snare", "bass", "guitar", "horn", "microphone", "violin", "generic"],
+                    "description": "Optional mixer icon. Defaults to the track name; vocal names use the microphone icon and other unknown names use generic."
+                }
+            }
+        }
+    }
+}
